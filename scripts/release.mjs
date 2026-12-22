@@ -1129,8 +1129,38 @@ function checkPqSignature(version, file, data, optional) {
   );
 }
 
+// The Actions run number is monotonic for this workflow, including reruns.
+// Stamp a disposable checkout, never the developer's branch or a remote tag.
+function cmdSecondEyeVersion([version]) {
+  const base = readVersion();
+  if (!/^0\.\d+\.\d+$/.test(version ?? "") ||
+      version.split(".").some(n => Number(n) > 65535 || String(Number(n)) !== n) ||
+      compare(parseVersion(version), parseVersion(base)) <= 0) {
+    fail("Expected a newer Second Eye automation version");
+  }
+  const sha = git("rev-parse", "HEAD").trim();
+  if (!/^[a-f0-9]{40}$/.test(sha) || git("status", "--porcelain", "--untracked-files=no").trim())
+    fail("Second Eye builds require a clean tracked checkout");
+  const subject = git("log", "-1", "--format=%s").trim()
+    .replace(/^[a-z]+(\([^)]*\))?!?:\s*/i, "")
+    .replace(/[^\p{L}\p{M}\p{N}.,+ /_-]/gu, "").slice(0, 160);
+  const date = git("log", "-1", "--format=%cs").trim();
+  for (const { locale } of LANGUAGES) {
+    const label = CHANGELOG_CONF.sections.other[locale][0];
+    const line = "## " + version + " - " + date + "\n\n### " + label +
+      "\n\n- " + (subject || "Argus Second Eye " + version) + " ([" + sha.slice(0, 7) + "](" +
+      UPSTREAM_REPO + "/commit/" + sha + "))\n";
+    write(changelogFile(locale), prepend(readChangelog(locale), line));
+  }
+  writeVersion(version);
+  if (readVersion() !== version || !readNotes(version)) fail("Incomplete release stamp");
+  console.log(JSON.stringify({ version, sha }));
+}
+
+
 const [command, ...args] = process.argv.slice(2);
 const commands = {
+  "second-eye-version": cmdSecondEyeVersion,
   bump: cmdBump,
   lint: cmdLint,
   verify: cmdVerify,

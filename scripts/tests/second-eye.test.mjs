@@ -5,17 +5,32 @@ import { readPqConfig } from "../lib/update-signature.mjs";
 const read = (path) => readFileSync(new URL("../../" + path, import.meta.url), "utf8");
 const repo = "https://github.com/theomgdev/Argus-Second-Eye";
 
-test("active Second Eye workflows keep publishing and signing outside CI", () => {
+test("only gated main jobs may sign and publish, with separate credentials", () => {
   const names = readdirSync(new URL("../../.github/workflows/", import.meta.url)).filter(name => /\.ya?ml$/.test(name)).sort();
   assert.deepEqual(names, ["nightly.yml", "second-eye.yml"]);
   for (const name of names) {
     const source = read(".github/workflows/" + name);
-    assert.doesNotMatch(source, /secrets\.|: write\b|write-all|pull_request_target|self-hosted|gh release create/);
+    assert.doesNotMatch(source, /write-all|pull_request_target|self-hosted/);
     assert.match(source, /contents: read/);
     for (const [, action] of source.matchAll(/uses:\s*(\S+)/g)) assert.match(action, /@[a-f0-9]{40}$/);
   }
-  assert.doesNotMatch(read(".github/workflows/nightly.yml"), /git (merge|push)|actions\/checkout/);
-  assert.match(read(".github/workflows/second-eye.yml"), /github\.event_name != 'pull_request'/);
+  assert.doesNotMatch(read(".github/workflows/nightly.yml"), /git (merge|push)|actions\/checkout|secrets\.|: write/);
+  const [checks, delivery] = read(".github/workflows/second-eye.yml").split(/\n  sign:/);
+  const [sign, publish] = delivery.split(/\n  publish:/);
+  assert.doesNotMatch(checks, /secrets\.|: write|gh release/);
+  for (const job of [sign, publish]) {
+    assert.match(job, /github\.repository == 'theomgdev\/Argus-Second-Eye' && github\.ref == 'refs\/heads\/main' && github\.event_name != 'pull_request'/);
+  }
+  assert.match(sign, /needs: \[scripts, verify, build\]/);
+  assert.match(sign, /environment: second-eye-release/);
+  assert.equal(sign.match(/secrets\.SECOND_EYE_/g).length, 3);
+  assert.doesNotMatch(sign, /: write|gh release|rust-cache/);
+  assert.match(sign, /second-eye-assets\.ps1 verify/);
+  assert.match(publish, /needs: sign/);
+  assert.match(publish, /contents: write/);
+  assert.doesNotMatch(publish, /secrets\.|actions\/checkout/);
+  assert.match(publish, /gh release create .*--draft/);
+  assert.match(publish, /gh release edit .*--draft=false --latest/);
 });
 
 test("fork branding and both trust roots are independent", () => {

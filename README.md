@@ -6,7 +6,7 @@
 
 [![Windows builds](https://github.com/theomgdev/Argus-Second-Eye/actions/workflows/second-eye.yml/badge.svg)](https://github.com/theomgdev/Argus-Second-Eye/actions/workflows/second-eye.yml) · [Review record](REVIEW.md) · [Wiki](https://github.com/theomgdev/Argus-Second-Eye/wiki) · [Discussions](https://github.com/theomgdev/Argus-Second-Eye/discussions) · [Report privately](https://github.com/theomgdev/Argus-Second-Eye/security/advisories/new)
 
-**Developer preview.** Build from source or inspect the unsigned GitHub Actions artifacts. Review builds should be tested in a disposable Windows environment. No stable Second Eye release or external security certification is claimed.
+**[Download Second Eye for Windows](https://github.com/theomgdev/Argus-Second-Eye/releases/latest)** · Choose the x64 or ARM64 installer for in-app updates. Standalone executables are available too. This is an early independent distribution. Updates have two signatures. Windows Authenticode signing is unavailable. Keep Windows security protections enabled.
 
 ## When a connection slows down
 
@@ -52,6 +52,6 @@ The portable executable is `target/release/argus.exe`. With NSIS 3.13 installed,
 
 ## What changes in this fork
 
-English is the initial language. System language and Turkish remain selectable. Second Eye has a distinct application identifier, service, privileged folder and update keys. GitHub is the default source. Upstream changes enter through human-reviewed diffs. Automatic builds cannot publish updates.
+English is the initial language. System language and Turkish remain selectable. Second Eye has a distinct application identifier, service, privileged folder and update keys. GitHub is the default source. Upstream changes enter through human-reviewed diffs. Passing main builds [publish automatically](RELEASING.md). Pull requests cannot publish.
 
 The original [user guide](docs-en/guide/README.md) describes the upstream baseline. Fork policies and the network permission above take precedence. Original code and artwork remain credited to their authors. Distributed under [AGPL-3.0-or-later](LICENSE).
