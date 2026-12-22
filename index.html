@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Argus Second Eye — Open-source task manager for Windows</title>
+  <meta name="description" content="Trace resource spikes and TCP connections to Windows processes. An independent fork of Argus maintained by Cahit Karahan, with read-only AI access and signed updates.">
+  <meta name="author" content="Cahit Karahan">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://argussecondeye.cahitkarahan.com/">
+  <link rel="alternate" hreflang="en" href="https://argussecondeye.cahitkarahan.com/">
+  <link rel="alternate" hreflang="tr" href="https://argussecondeye.cahitkarahan.com/tr/">
+  <link rel="alternate" hreflang="x-default" href="https://argussecondeye.cahitkarahan.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Argus Second Eye">
+  <meta property="og:title" content="Argus Second Eye — Open-source task manager for Windows">
+  <meta property="og:description" content="Trace resource spikes and TCP connections to Windows processes. An independent fork of Argus maintained by Cahit Karahan, with read-only AI access and signed updates.">
+  <meta property="og:url" content="https://argussecondeye.cahitkarahan.com/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://argussecondeye.cahitkarahan.com/assets/cover-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Argus Second Eye showing resource graphs and process details for Microsoft Edge">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/logo.svg">
+  <link rel="preload" as="font" type="font/woff2" href="./assets/monasans-normal-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/site.css">
+  <script src="./assets/site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="#top"><img src="./assets/logo.svg" width="37" height="37" alt="">Argus Second Eye</a>
+    <nav aria-label="Menu" id="menu">
+      <a href="#network">Network history</a>
+      <a href="#story">Why I built it</a>
+      <a href="#review">Security</a>
+      <a href="#download">Download</a>
+    </nav>
+    <div class="lang"><b>EN</b> / <a href="./tr/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a></div>
+    <a href="https://cahitkarahan.com/" aria-label="Cahit Karahan"><svg class="ck" aria-hidden="true" viewBox="0 0 75 42"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg></a>
+    <button id="toggle" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg></button>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <a class="credit" href="#story">An independent fork by <b>Cahit Karahan</b></a>
+  <h1>Argus Second Eye<span>.</span></h1>
+  <p>An open-source Windows task manager that shows you which apps use your resources and where they connect.</p>
+  <div class="buttons">
+    <a class="btn" href="#download"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M1 1h10v10H1zm12 0h10v10H13zM1 13h10v10H1zm12 0h10v10H13z"/></svg> Download for Windows</a>
+    <a class="btn secondary" href="https://github.com/theomgdev/Argus-Second-Eye"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Source on GitHub</a>
+  </div>
+  <figure>
+    <canvas id="signal" aria-hidden="true"></canvas>
+    <a class="shot" href="./assets/processes.png" aria-label="Enlarge screenshot">
+      <img src="./assets/processes.png" width="1282" height="802" alt="Argus Second Eye showing resource graphs and process details for Microsoft Edge" fetchpriority="high">
+    </a>
+    <figcaption>Processes in v0.10.7 · Sample data <a class="enlarge" href="./assets/processes.png"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2a8 8 0 1 0 .01 0M16 16l6 6M10 6v8m-4-4h8"/></svg> Enlarge</a></figcaption>
+  </figure>
+</section>
+<dialog aria-label="Processes">
+  <form method="dialog"><button>Close <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+  <div><img src="./assets/processes.png" alt="Argus Second Eye showing resource graphs and process details for Microsoft Edge" width="1282" height="802"></div>
+</dialog>
+<section class="wrap split story" id="story">
+  <div>
+    <h2>Why a <em>second eye?</em></h2>
+    <a class="signature" href="https://cahitkarahan.com/"><svg class="ck" aria-hidden="true" viewBox="0 0 75 42"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg><span>Cahit Karahan<small>Independent developer · Türkiye</small></span></a>
+  </div>
+  <div class="letter">
+    <p>I wanted Argus to start with Windows and run as administrator on my own PC. Before I gave it that much access, I wanted to know exactly how the next update would get there.</p>
+    <p>I started with the source. With help from AI, I traced how Argus handles updates, privileged operations and the data an assistant can read. I built my own copy, gave it separate update keys and published the review so you can check my work.</p>
+    <p>This is the version I use every day. When I review a change from Argus, I’m deciding what I’m willing to run on my own machine, too.</p>
+    <a class="link" href="https://github.com/theomgdev/Argus-Second-Eye/blob/main/REVIEW.md">Read my review notes <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </div>
+</section>
+<section id="network" class="night">
+  <div class="wrap split">
+    <div>
+      <h2>The spike is over.<br><em>Which app was it?</em></h2>
+      <p>Use History to find the busy minute. With TCP history enabled, a compatible AI assistant can look up the IPs and ports Argus saw for that process, even after a connection closes.</p>
+      <p>Second Eye adds two permissions to the read-only MCP interface. You decide whether to share live addresses and whether to record and share TCP history. Both start off.</p>
+      <a class="link" href="https://github.com/theomgdev/Argus-Second-Eye/wiki/Network-access">Set up AI access <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </div>
+    <div class="sample">
+      <div class="caption">Example query <code>MCP</code></div>
+      <p class="question">“Which addresses did sync.exe connect to around 14:30?”</p>
+      <div class="choices" hidden>
+        <button data-mode="past" aria-pressed="true">At 14:30</button>
+        <button data-mode="now" aria-pressed="false">Now</button>
+      </div>
+      <div class="response" aria-live="polite">
+        <div id="past"><code>get_history_connections</code><samp>14:30:05 &nbsp; sync.exe<br>192.0.2.18:443 &nbsp; ESTABLISHED</samp></div>
+        <div id="now" hidden><code>list_connections</code><samp>sync.exe<br>No active TCP connections</samp></div>
+      </div>
+      <small>Illustrative data. Five-second samples can miss brief connections. Packet contents and bytes per IP are unavailable.</small>
+    </div>
+  </div>
+</section>
+<section class="wrap split" id="review">
+  <div><h2>Follow an update<br><em>back to the code.</em></h2>
+    <p>Each release comes with its source revision, checksums and review notes. Here’s how a change reaches your PC.</p>
+    <a class="link" href="https://github.com/theomgdev/Argus-Second-Eye/security/advisories/new">Report a vulnerability privately <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </div>
+  <div class="trail">
+    <article><h3>Review upstream changes</h3><p>A weekly check compares the original Argus repository with the reviewed baseline. I use AI to help inspect changes before merging them. The check cannot merge code.</p><a class="link" href="https://github.com/theomgdev/Argus-Second-Eye/actions/workflows/nightly.yml">Upstream comparisons <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></article>
+    <article><h3>Build both Windows versions</h3><p>When app code changes on main, GitHub Actions tests the code and builds for x64 and ARM64. Once the checks pass, the workflow signs and publishes the release automatically. SOURCE.txt identifies the commit.</p><a class="link" href="https://github.com/theomgdev/Argus-Second-Eye/actions/workflows/second-eye.yml">Builds and test results <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></article>
+    <article><h3>Verify before installing</h3><p>The updater checks this fork’s GitHub releases and requires both Minisign and ML-DSA-65 signatures. Installation needs your approval. Select GitHub only to keep third-party proxies out of the update path.</p><a class="link" href="https://github.com/theomgdev/Argus-Second-Eye/blob/main/RELEASING.md">Release process <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></article>
+  </div>
+</section>
+<section id="download">
+  <div class="wrap split">
+    <div>
+      <h2>Get Argus<br>Second Eye<span>.</span></h2>
+      <p>Free and open source. The app follows your Windows language across 14 translations and falls back to English.</p>
+      <a class="link" href="https://github.com/theomgdev/Argus-Second-Eye/wiki/Installation">Installation guide <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </div>
+    <div class="files">
+      <a class="release" href="https://github.com/theomgdev/Argus-Second-Eye/releases/latest"><span>Latest release</span> <strong>GitHub <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></strong></a>
+      <div class="build"><h3>x64<small>Intel or AMD</small></h3><a class="btn " data-file="x64-setup" href="https://github.com/theomgdev/Argus-Second-Eye/releases/latest"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-6 6 6 6-6M3 16v5h18v-5"/></svg> Installer</a><a class="btn secondary" data-file="x64" href="https://github.com/theomgdev/Argus-Second-Eye/releases/latest"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-6 6 6 6-6M3 16v5h18v-5"/></svg> Portable</a></div>
+      <div class="build"><h3>ARM64<small>Windows on Arm</small></h3><a class="btn " data-file="arm64-setup" href="https://github.com/theomgdev/Argus-Second-Eye/releases/latest"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-6 6 6 6-6M3 16v5h18v-5"/></svg> Installer</a><a class="btn secondary" data-file="arm64" href="https://github.com/theomgdev/Argus-Second-Eye/releases/latest"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-6 6 6 6-6M3 16v5h18v-5"/></svg> Portable</a></div>
+      <p id="hint">Choose your file on GitHub Releases. Look for -setup.exe to install, or the plain .exe for portable use.</p>
+      <p>The installer supports in-app updates. Replace portable builds manually. Windows may show an unknown publisher warning because these files lack an Authenticode certificate.</p>
+      <div class="checks"><a class="link" href="https://github.com/theomgdev/Argus-Second-Eye/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a> <a class="link" href="https://github.com/theomgdev/Argus-Second-Eye/releases/latest/download/SOURCE.txt">SOURCE.txt <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+    </div>
+  </div>
+</section>
+<section class="wrap split faq">
+  <h2>Before you <em>start</em></h2>
+  <div>
+    <details><summary>Do I need administrator rights?</summary><p>You can inspect processes, graphs and live connections as a standard user. Per-process traffic rates need an elevated session or the optional service. Other eligible apps in the same account can also use that service. On x64, kernel sensors can install a separate PawnIO driver with your permission.</p></details>
+    <details><summary>Who can read my history?</summary><p>History stays in local files with a default limit of 30 days or 2 GB. Keep the folder private. If you enable AI access, compatible clients in your Windows account can query permitted data and may send results to their model provider. You can revoke access in Settings. Clear history removes stored samples. <a class="link" href="https://github.com/theomgdev/Argus-Second-Eye/blob/main/PRIVACY.md">Privacy details <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></p></details>
+    <details><summary>Can it tell me if a program is malicious?</summary><p>A connection gives you a lead. Check the program’s path, publisher and activity before drawing a conclusion. Keep your antivirus enabled. My review covers specific parts of the code and leaves risks documented for you to assess.</p></details>
+    <details><summary>Can I build it myself?</summary><p>Yes. Use SOURCE.txt from your release to check out the same commit. The repository lists the Rust, Windows SDK and Node.js requirements. <a class="link" href="https://github.com/theomgdev/Argus-Second-Eye#build-on-windows">Build instructions <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></p></details>
+  </div>
+</section>
+</main>
+<footer class="wrap">
+  <a href="https://cahitkarahan.com/" aria-label="Cahit Karahan"><svg class="ck" aria-hidden="true" viewBox="0 0 75 42"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg></a>
+  <p>Maintained by Cahit Karahan in Türkiye.<br>Built on <a href="https://github.com/Ray-lea/Argus">Ray-lea/Argus</a> · <a href="https://github.com/theomgdev/Argus-Second-Eye/blob/main/LICENSE">AGPL-3.0-or-later</a></p>
+  <a href="https://github.com/theomgdev/Argus-Second-Eye/wiki/">Wiki</a>
+  <a href="https://github.com/theomgdev/Argus-Second-Eye/discussions">Discussions</a>
+  <a href="https://github.com/theomgdev/Argus-Second-Eye">GitHub <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+</footer>
+</body>
+</html>

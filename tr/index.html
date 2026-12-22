@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Argus Second Eye — Windows için açık kaynaklı görev yöneticisi</title>
+  <meta name="description" content="Kaynak kullanımındaki artışları ve TCP bağlantılarını işlem bazında inceleyin. Cahit Karahan’ın bağımsız Argus sürümünde salt okunur yapay zekâ erişimi ve imzalı güncellemeler var.">
+  <meta name="author" content="Cahit Karahan">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://argussecondeye.cahitkarahan.com/tr/">
+  <link rel="alternate" hreflang="en" href="https://argussecondeye.cahitkarahan.com/">
+  <link rel="alternate" hreflang="tr" href="https://argussecondeye.cahitkarahan.com/tr/">
+  <link rel="alternate" hreflang="x-default" href="https://argussecondeye.cahitkarahan.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Argus Second Eye">
+  <meta property="og:title" content="Argus Second Eye — Windows için açık kaynaklı görev yöneticisi">
+  <meta property="og:description" content="Kaynak kullanımındaki artışları ve TCP bağlantılarını işlem bazında inceleyin. Cahit Karahan’ın bağımsız Argus sürümünde salt okunur yapay zekâ erişimi ve imzalı güncellemeler var.">
+  <meta property="og:url" content="https://argussecondeye.cahitkarahan.com/tr/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="https://argussecondeye.cahitkarahan.com/assets/cover-tr.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Argus Second Eye’da kaynak grafikleri ve Microsoft Edge işlem ayrıntıları">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/logo.svg">
+  <link rel="preload" as="font" type="font/woff2" href="../assets/monasans-normal-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">İçeriğe geç</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="#top"><img src="../assets/logo.svg" width="37" height="37" alt="">Argus Second Eye</a>
+    <nav aria-label="Menü" id="menu">
+      <a href="#network">Ağ geçmişi</a>
+      <a href="#story">Neden yaptım?</a>
+      <a href="#review">Güvenlik</a>
+      <a href="#download">İndir</a>
+    </nav>
+    <div class="lang"><a href="../" hreflang="en" lang="en" aria-label="English">EN</a> / <b>TR</b></div>
+    <a href="https://cahitkarahan.com/tr/" aria-label="Cahit Karahan"><svg class="ck" aria-hidden="true" viewBox="0 0 75 42"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg></a>
+    <button id="toggle" aria-label="Menü" aria-controls="menu" aria-expanded="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg></button>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <a class="credit" href="#story"><b>Cahit Karahan</b>’dan bağımsız bir Argus sürümü</a>
+  <h1>Argus Second Eye<span>.</span></h1>
+  <p>Hangi uygulamanın ne kadar kaynak kullandığını ve nereye bağlandığını gösteren açık kaynaklı Windows görev yöneticisi.</p>
+  <div class="buttons">
+    <a class="btn" href="#download"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M1 1h10v10H1zm12 0h10v10H13zM1 13h10v10H1zm12 0h10v10H13z"/></svg> Windows için indir</a>
+    <a class="btn secondary" href="https://github.com/theomgdev/Argus-Second-Eye"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> GitHub’da incele</a>
+  </div>
+  <figure>
+    <canvas id="signal" aria-hidden="true"></canvas>
+    <a class="shot" href="../assets/processes.png" aria-label="Ekran görüntüsünü büyüt">
+      <img src="../assets/processes.png" width="1282" height="802" alt="Argus Second Eye’da kaynak grafikleri ve Microsoft Edge işlem ayrıntıları" fetchpriority="high">
+    </a>
+    <figcaption>İşlemler · v0.10.7 · Örnek veriler <a class="enlarge" href="../assets/processes.png"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2a8 8 0 1 0 .01 0M16 16l6 6M10 6v8m-4-4h8"/></svg> Büyüt</a></figcaption>
+  </figure>
+</section>
+<dialog aria-label="İşlemler">
+  <form method="dialog"><button>Kapat <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+  <div><img src="../assets/processes.png" alt="Argus Second Eye’da kaynak grafikleri ve Microsoft Edge işlem ayrıntıları" width="1282" height="802"></div>
+</dialog>
+<section class="wrap split story" id="story">
+  <div>
+    <h2>Neden <em>ikinci bir göz?</em></h2>
+    <a class="signature" href="https://cahitkarahan.com/tr/"><svg class="ck" aria-hidden="true" viewBox="0 0 75 42"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg><span>Cahit Karahan<small>Bağımsız geliştirici · Türkiye</small></span></a>
+  </div>
+  <div class="letter">
+    <p>Argus’un kendi bilgisayarımda Windows’la birlikte yönetici olarak çalışmasını istiyordum. Bu kadar yetki vermeden önce bir sonraki güncellemenin bilgisayarıma nasıl ulaşacağını bilmek istedim.</p>
+    <p>Kaynak kodundan başladım. Yapay zekâ yardımıyla güncellemelerin, yönetici yetkisi isteyen işlemlerin ve bir asistanın okuyabildiği verilerin izini sürdüm. Kendi sürümümü derledim, güncelleme anahtarlarını ayırdım ve inceleme notlarımı herkesin kontrol edebilmesi için yayımladım.</p>
+    <p>Her gün bu sürümü kullanıyorum. Argus’tan gelen bir değişikliği incelerken kendi bilgisayarımda neyi çalıştıracağıma da karar veriyorum.</p>
+    <a class="link" href="https://github.com/theomgdev/Argus-Second-Eye/blob/main/REVIEW.md">İnceleme notlarım <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </div>
+</section>
+<section id="network" class="night">
+  <div class="wrap split">
+    <div>
+      <h2>Trafik normale döndü.<br><em>Hangi uygulamaydı?</em></h2>
+      <p>Geçmiş ekranında trafiğin arttığı dakikayı bulun. TCP geçmişi açıksa uyumlu bir yapay zekâ asistanı, bağlantı kapandıktan sonra bile Argus’un o işlem için kaydettiği IP adreslerini ve portları sorgulayabilir.</p>
+      <p>Second Eye, salt okunur MCP arayüzüne iki izin ekliyor. Canlı adresleri paylaşmayı ve TCP geçmişini kaydedip paylaşmayı ayrı ayrı seçiyorsunuz. İkisi de başlangıçta kapalı.</p>
+      <a class="link" href="https://github.com/theomgdev/Argus-Second-Eye/wiki/Network-access">Yapay zekâ erişimini ayarla <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </div>
+    <div class="sample">
+      <div class="caption">Örnek sorgu <code>MCP</code></div>
+      <p class="question">“Saat 14.30 civarında sync.exe hangi adreslere bağlandı?”</p>
+      <div class="choices" hidden>
+        <button data-mode="past" aria-pressed="true">Saat 14.30</button>
+        <button data-mode="now" aria-pressed="false">Şu an</button>
+      </div>
+      <div class="response" aria-live="polite">
+        <div id="past"><code>get_history_connections</code><samp>14:30:05 &nbsp; sync.exe<br>192.0.2.18:443 &nbsp; ESTABLISHED</samp></div>
+        <div id="now" hidden><code>list_connections</code><samp>sync.exe<br>Etkin TCP bağlantısı yok</samp></div>
+      </div>
+      <small>Örnek veriler. Beş saniyelik örnekleme kısa bağlantıları kaçırabilir. Paket içeriği ve IP başına veri miktarı kaydedilmez.</small>
+    </div>
+  </div>
+</section>
+<section class="wrap split" id="review">
+  <div><h2>Güncellemenin izini<br><em>koda kadar sürün.</em></h2>
+    <p>Her sürümün yanında kaynak kodunun sürüm kimliği, dosya özetleri ve inceleme notları var. Bir değişiklik bilgisayarınıza şu adımlarla ulaşıyor.</p>
+    <a class="link" href="https://github.com/theomgdev/Argus-Second-Eye/security/advisories/new">Güvenlik açığını gizli bildir <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </div>
+  <div class="trail">
+    <article><h3>Kaynak projedeki değişiklikler</h3><p>Haftalık kontrol, orijinal Argus deposunu incelemeden geçen sürümle karşılaştırıyor. Değişiklikleri birleştirmeden önce yapay zekâ desteğiyle inceliyorum. Karşılaştırma işlemi kodu otomatik olarak birleştiremiyor.</p><a class="link" href="https://github.com/theomgdev/Argus-Second-Eye/actions/workflows/nightly.yml">Karşılaştırmalar <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></article>
+    <article><h3>Windows derlemeleri</h3><p>Ana daldaki uygulama kodu değişince GitHub Actions testleri çalıştırıp x64 ve ARM64 için derleme yapıyor. Kontroller geçince sürüm otomatik olarak imzalanıp yayımlanıyor. SOURCE.txt ile ilgili kod değişikliğine ulaşabilirsiniz.</p><a class="link" href="https://github.com/theomgdev/Argus-Second-Eye/actions/workflows/second-eye.yml">Derleme ve test sonuçları <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></article>
+    <article><h3>Kurulumdan önce doğrulama</h3><p>Güncelleyici bu deponun GitHub sürümlerini kontrol ediyor. Hem Minisign hem ML-DSA-65 imzasını doğruluyor. Kurulum için onayınızı istiyor. Üçüncü taraf vekil sunucuları devre dışı tutmak için Yalnızca GitHub’ı seçin.</p><a class="link" href="https://github.com/theomgdev/Argus-Second-Eye/blob/main/RELEASING.md">Yayın süreci <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></article>
+  </div>
+</section>
+<section id="download">
+  <div class="wrap split">
+    <div>
+      <h2>Argus Second Eye’ı<br>indirin<span>.</span></h2>
+      <p>Ücretsiz ve açık kaynaklı. Uygulama Windows dilinizi izliyor. 14 çeviri arasında diliniz yoksa İngilizce açılıyor.</p>
+      <a class="link" href="https://github.com/theomgdev/Argus-Second-Eye/wiki/Installation">Kurulum rehberi <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </div>
+    <div class="files">
+      <a class="release" href="https://github.com/theomgdev/Argus-Second-Eye/releases/latest"><span>Son sürüm</span> <strong>GitHub <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></strong></a>
+      <div class="build"><h3>x64<small>Intel veya AMD</small></h3><a class="btn " data-file="x64-setup" href="https://github.com/theomgdev/Argus-Second-Eye/releases/latest"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-6 6 6 6-6M3 16v5h18v-5"/></svg> Kurulum</a><a class="btn secondary" data-file="x64" href="https://github.com/theomgdev/Argus-Second-Eye/releases/latest"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-6 6 6 6-6M3 16v5h18v-5"/></svg> Taşınabilir</a></div>
+      <div class="build"><h3>ARM64<small>Windows on Arm</small></h3><a class="btn " data-file="arm64-setup" href="https://github.com/theomgdev/Argus-Second-Eye/releases/latest"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-6 6 6 6-6M3 16v5h18v-5"/></svg> Kurulum</a><a class="btn secondary" data-file="arm64" href="https://github.com/theomgdev/Argus-Second-Eye/releases/latest"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-6 6 6 6-6M3 16v5h18v-5"/></svg> Taşınabilir</a></div>
+      <p id="hint">GitHub Releases sayfasında kurulum için -setup.exe ile biten dosyayı, taşınabilir kullanım için diğer .exe dosyasını seçin.</p>
+      <p>Kurulum paketiyle uygulama içinden güncelleme alabilirsiniz. Taşınabilir sürümü elle değiştirmeniz gerekir. Dosyalarda Authenticode sertifikası olmadığı için Windows bilinmeyen yayıncı uyarısı gösterebilir.</p>
+      <div class="checks"><a class="link" href="https://github.com/theomgdev/Argus-Second-Eye/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a> <a class="link" href="https://github.com/theomgdev/Argus-Second-Eye/releases/latest/download/SOURCE.txt">SOURCE.txt <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+    </div>
+  </div>
+</section>
+<section class="wrap split faq">
+  <h2>Başlamadan <em>önce</em></h2>
+  <div>
+    <details><summary>Yönetici yetkisi gerekiyor mu?</summary><p>Standart kullanıcı olarak işlemleri, grafikleri ve canlı bağlantıları görebilirsiniz. İşlem bazında trafik hızları için yönetici oturumu veya isteğe bağlı hizmet gerekir. Aynı hesaptaki diğer uygun uygulamalar da bu hizmeti kullanabilir. x64 sistemlerde çekirdek sensörleri izninizle ayrıca PawnIO sürücüsünü kurabilir.</p></details>
+    <details><summary>Geçmişimi kim okuyabilir?</summary><p>Geçmiş yerel dosyalarda tutulur. Varsayılan sınır 30 gün veya 2 GB. Klasörü gizli tutun. Yapay zekâ iznini açarsanız Windows hesabınızdaki uyumlu istemciler izin verilen bilgileri sorgulayabilir ve sonuçları model sağlayıcısına gönderebilir. Ayarlardan erişimi kapatabilir, kayıtları Geçmişi temizle ile silebilirsiniz. <a class="link" href="https://github.com/theomgdev/Argus-Second-Eye/blob/main/PRIVACY.md">Gizlilik ayrıntıları <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></p></details>
+    <details><summary>Bir programın zararlı olduğunu anlayabilir mi?</summary><p>Bağlantı kaydı araştırmanız için bir ipucu verir. Karar vermeden önce dosya yoluna, yayıncıya ve işlemin etkinliğine bakın. Antivirüsünüzü açık tutun. Kodun belirli bölümlerini inceledim ve değerlendirebilmeniz için kalan riskleri belgeledim.</p></details>
+    <details><summary>Kendim derleyebilir miyim?</summary><p>Evet. Sürümünüzdeki SOURCE.txt dosyasında belirtilen kodu alın. Rust, Windows SDK ve Node.js gereksinimlerini depoda bulabilirsiniz. <a class="link" href="https://github.com/theomgdev/Argus-Second-Eye#build-on-windows">Derleme adımları <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></p></details>
+  </div>
+</section>
+</main>
+<footer class="wrap">
+  <a href="https://cahitkarahan.com/tr/" aria-label="Cahit Karahan"><svg class="ck" aria-hidden="true" viewBox="0 0 75 42"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg></a>
+  <p>Türkiye’de Cahit Karahan tarafından geliştiriliyor.<br>Temel aldığı proje <a href="https://github.com/Ray-lea/Argus">Ray-lea/Argus</a> · <a href="https://github.com/theomgdev/Argus-Second-Eye/blob/main/LICENSE">AGPL-3.0-or-later</a></p>
+  <a href="https://github.com/theomgdev/Argus-Second-Eye/wiki/Türkçe">Wiki</a>
+  <a href="https://github.com/theomgdev/Argus-Second-Eye/discussions">Topluluk</a>
+  <a href="https://github.com/theomgdev/Argus-Second-Eye">GitHub <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+</footer>
+</body>
+</html>
