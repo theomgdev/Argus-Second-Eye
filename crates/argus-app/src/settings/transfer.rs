@@ -44,6 +44,7 @@ pub fn keep_local(target: &mut Settings, local: &Settings) {
     target.sensor_setup_pending = local.sensor_setup_pending;
     target.ai_access = local.ai_access;
     target.ai_network = local.ai_network;
+    target.ai_network_history = local.ai_network_history;
     target.desktop_monitor.position = local.desktop_monitor.position;
 }
 
@@ -403,6 +404,7 @@ mod tests {
             sensor_setup_pending: true,
             ai_access: true,
             ai_network: true,
+            ai_network_history: true,
             ..Settings::default()
         };
         settings.desktop_monitor.position = Some([-1440, 64]);
@@ -441,6 +443,7 @@ mod tests {
             "sensorSetupPending",
             "aiAccess",
             "aiNetwork",
+            "aiNetworkHistory",
             "desktopMonitor",
             "language",
             "trayVisible",
@@ -489,6 +492,7 @@ mod tests {
                 "kernelSensors": false,
                 "aiAccess": false,
                 "aiNetwork": false,
+                "aiNetworkHistory": false,
                 "desktopMonitor": {
                     "layout": "strip",
                     "position": [500, 600]
@@ -523,6 +527,7 @@ mod tests {
         assert_eq!(merged.sensor_setup_pending, local.sensor_setup_pending);
         assert_eq!(merged.ai_access, local.ai_access);
         assert_eq!(merged.ai_network, local.ai_network);
+        assert_eq!(merged.ai_network_history, local.ai_network_history);
         assert_eq!(
             merged.desktop_monitor.position,
             local.desktop_monitor.position

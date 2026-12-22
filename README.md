@@ -12,7 +12,9 @@ A native Windows task manager for tracing resource use and network connections b
 
 ## Get started
 
-Choose **x64** for most Intel and AMD PCs or **ARM64** for Windows on Arm. The installer supports in-app updates with your approval. The portable executable lets you try the app without installing it and tells you when a new version is available. English is the default. You can switch to Turkish or follow the system language in Settings.
+Choose **x64** for most Intel and AMD PCs or **ARM64** for Windows on Arm. The installer supports in-app updates with your approval. The portable executable lets you try the app without installing it and tells you when a new version is available.
+
+The app follows your Windows display language and preferred languages. If none of the 14 translations match, it opens in English. You can choose a language in Settings. Automatic language selection and TCP connection history are available in builds after 0.10.7.
 
 | To investigate | Open |
 | --- | --- |
@@ -25,7 +27,8 @@ You can inspect live connections as a standard user. Measuring traffic per proce
 
 ## What Second Eye changes
 
-- **Read-only network queries for local MCP clients.** Enable **Settings → AI access** and then **Share live network endpoints** to ask a client which process is listening on a specific port. Address sharing is off by default. A client may forward results to its model provider. See [query examples](https://github.com/theomgdev/Argus-Second-Eye/wiki/Network-access) and [privacy](PRIVACY.md).
+- **Live connections.** Enable **Settings → AI access** and **Share live network endpoints** to ask a local MCP client which process is listening on a specific port.
+- **TCP connection history.** With **Record and share TCP history** enabled, you can ask which remote IP addresses and ports Argus observed for a process during an earlier slowdown. Five-second samples can miss brief connections. Traffic totals are per process. Both network permissions are off by default. See [query examples](https://github.com/theomgdev/Argus-Second-Eye/wiki/Network-access) and [privacy](PRIVACY.md).
 - **Sensor recovery across upgrades.** If a hardware probe is blocked after an unclean shutdown, installing an update keeps that block in place.
 - **Independent updates.** This fork has its own application identity, service and update keys. Upstream changes are reviewed before merging. Code changes on `main` publish automatically after the Windows checks pass.
 

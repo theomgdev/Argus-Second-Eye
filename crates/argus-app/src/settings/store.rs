@@ -196,6 +196,17 @@ impl SettingsStore {
         self.current.lock().unwrap().settings.clone()
     }
 
+    /// Read the grants without cloning the user's rules every sample.
+    pub fn peer_history(&self) -> (bool, bool) {
+        let current = self.current.lock().unwrap();
+        let s = &current.settings;
+        let grant = s.ai_access && s.ai_network && s.ai_network_history;
+        (
+            grant,
+            grant && s.history && s.history_record.process_network,
+        )
+    }
+
     /// Whether the file that is there could not be read at start: the
     /// settings are the defaults, with what this run changed in memory, and
     /// every save fails, writing nothing. So for the whole run: the next

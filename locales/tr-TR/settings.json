@@ -728,6 +728,8 @@
   "ai": {
     "title": "Yapay zekâ istemcilerine izin ver",
     "desc": "Bu bilgisayardaki yapay zekâ istemcileri MCP üzerinden işlemleri, performansı, geçmişi, hizmetleri ve başlangıç öğelerini okuyabilir. İşlemleri sonlandıramaz veya ayarları değiştiremezler.",
+    "historyTitle": "TCP bağlantı geçmişini kaydet ve paylaş",
+    "historyDetail": "İşlem bazlı ağ geçmişi açıkken işlem adları, uzak IP adresleri ve portlar bu bilgisayara kaydedilir. Yapay zekâ istemcileri kayıtları okuyabilir. Kısa bağlantılar gözden kaçabilir.",
     "networkTitle": "Canlı ağ bağlantılarını paylaş",
     "networkDetail": "Erişimi olan yerel yapay zekâ istemcileri işlem adlarını, IP adreslerini ve portları okuyup model sağlayıcısına gönderebilir. Paket içerikleri paylaşılmaz.",
     "scope": "Komut satırları ve hesap adları paylaşılmaz. Adresler için ayrıca izin gerekir.",

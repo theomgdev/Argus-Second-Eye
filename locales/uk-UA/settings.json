@@ -744,8 +744,10 @@
   "ai": {
     "title": "Дозволити клієнтів ШІ",
     "desc": "Клієнти ШІ на цьому комп’ютері можуть через MCP читати відомості про процеси, продуктивність, історію, служби та автозапуск. Вони не можуть завершувати процеси або змінювати налаштування.",
-    "networkTitle": "Share live network endpoints",
-    "networkDetail": "All local AI clients with access can read process names, IP addresses and ports. Clients may send these to a model provider. No packet contents.",
+    "historyTitle": "Записувати й надавати доступ до історії TCP",
+    "historyDetail": "Коли ввімкнено історію мережі для процесів, назви процесів, віддалені IP-адреси й порти періодично зберігаються локально. Клієнти ШІ можуть читати записи. Короткі з’єднання можна пропустити.",
+    "networkTitle": "Надавати доступ до поточних мережевих з’єднань",
+    "networkDetail": "Дозволені локальні клієнти ШІ можуть читати назви процесів, IP-адреси й порти та надсилати їх постачальнику моделі. Вміст пакетів не передається.",
     "scope": "Command lines and account names are excluded. Addresses require separate permission.",
     "guide": "Посібник",
     "error": "Не вдалося зберегти налаштування: {error}",

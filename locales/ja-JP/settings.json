@@ -708,8 +708,10 @@
   "ai": {
     "title": "AI クライアントを許可",
     "desc": "このコンピューターの AI クライアントが MCP を通じてプロセス、パフォーマンス、履歴、サービス、スタートアップ項目を読み取れます。プロセスの終了や設定の変更はできません。",
-    "networkTitle": "Share live network endpoints",
-    "networkDetail": "All local AI clients with access can read process names, IP addresses and ports. Clients may send these to a model provider. No packet contents.",
+    "historyTitle": "TCP 接続履歴を記録して共有",
+    "historyDetail": "プロセス別のネットワーク履歴が有効な間、プロセス名、接続先 IP アドレスとポートを定期的に記録します。AI クライアントはローカルの記録を読み取れます。短時間の接続は記録されない場合があります。",
+    "networkTitle": "現在のネットワーク接続を共有",
+    "networkDetail": "許可されたローカル AI クライアントは、プロセス名、IP アドレス、ポートを読み取り、モデル提供元に送信する場合があります。パケットの内容は共有されません。",
     "scope": "Command lines and account names are excluded. Addresses require separate permission.",
     "guide": "使い方",
     "error": "設定を保存できませんでした：{error}",

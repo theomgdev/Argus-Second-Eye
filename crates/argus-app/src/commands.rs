@@ -954,6 +954,7 @@ pub fn set_ai_access(
             s.ai_access = value;
             if !value {
                 s.ai_network = false;
+                s.ai_network_history = false;
             }
         })
         .map_err(|e| os_message::io_error(&e))?;

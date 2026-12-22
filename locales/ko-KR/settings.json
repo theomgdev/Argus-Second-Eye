@@ -704,8 +704,10 @@
   "ai": {
     "title": "AI 클라이언트 허용",
     "desc": "이 컴퓨터의 AI 클라이언트가 MCP를 통해 프로세스, 성능, 기록, 서비스, 시작 프로그램을 읽을 수 있습니다. 프로세스를 끝내거나 설정을 변경할 수는 없습니다.",
-    "networkTitle": "Share live network endpoints",
-    "networkDetail": "All local AI clients with access can read process names, IP addresses and ports. Clients may send these to a model provider. No packet contents.",
+    "historyTitle": "TCP 연결 기록 저장 및 공유",
+    "historyDetail": "프로세스별 네트워크 기록이 켜져 있으면 프로세스 이름, 원격 IP 주소 및 포트를 주기적으로 로컬에 저장합니다. AI 클라이언트가 이 기록을 읽을 수 있습니다. 짧은 연결은 누락될 수 있습니다.",
+    "networkTitle": "실시간 네트워크 연결 공유",
+    "networkDetail": "허용된 로컬 AI 클라이언트가 프로세스 이름, IP 주소 및 포트를 읽고 모델 제공업체에 전송할 수 있습니다. 패킷 내용은 공유하지 않습니다.",
     "scope": "Command lines and account names are excluded. Addresses require separate permission.",
     "guide": "사용 방법",
     "error": "설정을 저장하지 못했습니다: {error}",

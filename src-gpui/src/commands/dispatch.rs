@@ -227,8 +227,19 @@ pub fn execute(host: &Host, command: AppCommand) -> Result<AppReply, HostActionE
         )),
         AppCommand::SetAiNetwork { enabled } => {
             host.settings()
-                .update(|s| s.ai_network = enabled && s.ai_access)
+                .update(|s| {
+                    s.ai_network = enabled && s.ai_access;
+                    s.ai_network_history &= s.ai_network;
+                })
                 .map_err(|e| argus_core::os_message::io_error(&e))?;
+            crate::automation::configure_peers(host);
+            Ok(AppReply::Settings(super::settings::settings_view(host)))
+        }
+        AppCommand::SetAiNetworkHistory { enabled } => {
+            host.settings()
+                .update(|s| s.ai_network_history = enabled && s.ai_network && s.ai_access)
+                .map_err(|e| argus_core::os_message::io_error(&e))?;
+            crate::automation::configure_peers(host);
             Ok(AppReply::Settings(super::settings::settings_view(host)))
         }
         AppCommand::SetAiAccess { enabled } => {

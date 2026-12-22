@@ -736,8 +736,10 @@
   "ai": {
     "title": "אפשר לקוחות AI",
     "desc": "לקוחות AI במחשב זה יכולים לקרוא תהליכים, ביצועים, היסטוריה, שירותים ופריטי אתחול באמצעות MCP. הם אינם יכולים לסיים תהליכים או לשנות הגדרות.",
-    "networkTitle": "Share live network endpoints",
-    "networkDetail": "All local AI clients with access can read process names, IP addresses and ports. Clients may send these to a model provider. No packet contents.",
+    "historyTitle": "שמירה ושיתוף של היסטוריית TCP",
+    "historyDetail": "כשהיסטוריית הרשת לכל תהליך פעילה, דגימות של שמות תהליכים, כתובות IP ויציאות מרוחקות נשמרות במחשב. לקוחות בינה מלאכותית יכולים לקרוא את הרשומות. ייתכן שחיבורים קצרים לא יתועדו.",
+    "networkTitle": "שיתוף חיבורי רשת פעילים",
+    "networkDetail": "לקוחות בינה מלאכותית מקומיים מורשים יכולים לקרוא שמות תהליכים, כתובות IP ויציאות ולשלוח אותם לספק המודל. תוכן המנות אינו משותף.",
     "scope": "Command lines and account names are excluded. Addresses require separate permission.",
     "guide": "מדריך",
     "error": "לא ניתן היה לשמור את ההגדרה: {error}",

@@ -103,6 +103,34 @@ impl Desktop {
                 ],
             ));
         }
+        if on && self.held.settings.ai_network {
+            let toggle = self.setting_toggle(
+                "aiNetworkHistory",
+                "settings.ai.historyTitle",
+                self.held.settings.ai_network_history,
+                |enabled| crate::app_command::AppCommand::SetAiNetworkHistory { enabled },
+                window,
+                cx,
+            );
+            cards.push(SectionCard::new(
+                self.setting(
+                    "aiNetworkHistory",
+                    self.glyph("BotIcon"),
+                    label("settings.ai.historyTitle"),
+                    Some(
+                        div()
+                            .child(label("settings.ai.historyDetail"))
+                            .into_any_element(),
+                    ),
+                    None,
+                    vec![toggle],
+                ),
+                [
+                    label("settings.ai.historyTitle"),
+                    label("settings.ai.historyDetail"),
+                ],
+            ));
+        }
         // How it stands and how a client is set up matter only while it is on.
         cards.push(self.ai_status_card(on).folded("aiAccessStatus", on));
         cards.push(self.ai_prompt_card(cx).folded("aiAccessPrompt", on));

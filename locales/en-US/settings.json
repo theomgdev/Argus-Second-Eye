@@ -728,6 +728,8 @@
   "ai": {
     "title": "Allow AI clients",
     "desc": "AI clients on this computer can read processes, performance, history, services and startup items through MCP. They cannot end processes or change settings.",
+    "historyTitle": "Record and share TCP history",
+    "historyDetail": "Save sampled process names, remote IP addresses and ports locally while process network history is on. AI clients can read saved entries. Short connections may be missed.",
     "networkTitle": "Share live network endpoints",
     "networkDetail": "All local AI clients with access can read process names, IP addresses and ports. Clients may send these to a model provider. No packet contents.",
     "scope": "Command lines and account names are excluded. Addresses require separate permission.",

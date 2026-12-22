@@ -728,8 +728,10 @@
   "ai": {
     "title": "KI-Clients zulassen",
     "desc": "KI-Clients auf diesem Computer können über MCP Prozesse, Leistung, Verlauf, Dienste und Autostartelemente lesen. Sie können keine Prozesse beenden und keine Einstellungen ändern.",
-    "networkTitle": "Share live network endpoints",
-    "networkDetail": "All local AI clients with access can read process names, IP addresses and ports. Clients may send these to a model provider. No packet contents.",
+    "historyTitle": "TCP-Verlauf aufzeichnen und teilen",
+    "historyDetail": "Bei aktivem Netzwerkverlauf pro Prozess werden Prozessnamen, entfernte IP-Adressen und Ports stichprobenartig lokal gespeichert. KI-Clients können die Einträge lesen. Kurze Verbindungen können fehlen.",
+    "networkTitle": "Aktuelle Netzwerkverbindungen freigeben",
+    "networkDetail": "Berechtigte lokale KI-Clients können Prozessnamen, IP-Adressen und Ports lesen und an den Modellanbieter senden. Paketinhalte werden nicht geteilt.",
     "scope": "Command lines and account names are excluded. Addresses require separate permission.",
     "guide": "Anleitung",
     "error": "Die Einstellung konnte nicht gespeichert werden: {error}",

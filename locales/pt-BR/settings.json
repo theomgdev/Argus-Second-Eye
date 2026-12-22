@@ -736,8 +736,10 @@
   "ai": {
     "title": "Permitir clientes de IA",
     "desc": "Clientes de IA neste computador podem consultar processos, desempenho, histórico, serviços e itens de inicialização em modo somente leitura via MCP. Eles não podem encerrar processos nem alterar configurações.",
-    "networkTitle": "Share live network endpoints",
-    "networkDetail": "All local AI clients with access can read process names, IP addresses and ports. Clients may send these to a model provider. No packet contents.",
+    "historyTitle": "Registrar e compartilhar o histórico TCP",
+    "historyDetail": "Com o histórico de rede por processo ativo, amostras de nomes de processos, endereços IP e portas remotas são salvas localmente. Clientes de IA podem ler os registros. Conexões breves podem passar despercebidas.",
+    "networkTitle": "Compartilhar conexões de rede ativas",
+    "networkDetail": "Clientes locais de IA autorizados podem ler nomes de processos, endereços IP e portas e enviá-los ao provedor do modelo. O conteúdo dos pacotes fica de fora.",
     "scope": "Command lines and account names are excluded. Addresses require separate permission.",
     "guide": "Guia",
     "error": "Não foi possível salvar a configuração: {error}",

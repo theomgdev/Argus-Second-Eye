@@ -760,8 +760,10 @@
   "ai": {
     "title": "السماح لعملاء الذكاء الاصطناعي",
     "desc": "يمكن لعملاء الذكاء الاصطناعي على هذا الكمبيوتر قراءة العمليات والأداء والسجل والخدمات وعناصر بدء التشغيل عبر MCP. ولا يمكنهم إنهاء العمليات أو تغيير الإعدادات.",
-    "networkTitle": "Share live network endpoints",
-    "networkDetail": "All local AI clients with access can read process names, IP addresses and ports. Clients may send these to a model provider. No packet contents.",
+    "historyTitle": "تسجيل سجل اتصالات TCP ومشاركته",
+    "historyDetail": "عند تفعيل سجل الشبكة لكل عملية، تُحفظ عينات من أسماء العمليات وعناوين IP والمنافذ البعيدة محليًا. يمكن لعملاء الذكاء الاصطناعي قراءة السجل. قد تفوت بعض الاتصالات القصيرة.",
+    "networkTitle": "مشاركة اتصالات الشبكة الحالية",
+    "networkDetail": "يمكن لعملاء الذكاء الاصطناعي المحليين المصرح لهم قراءة أسماء العمليات وعناوين IP والمنافذ وإرسالها إلى مزوّد النموذج. لا تتم مشاركة محتوى الحزم.",
     "scope": "Command lines and account names are excluded. Addresses require separate permission.",
     "guide": "الدليل",
     "error": "تعذّر حفظ الإعداد: {error}",

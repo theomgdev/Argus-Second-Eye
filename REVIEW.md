@@ -8,7 +8,7 @@ This is a focused, AI-assisted source review maintained by Cahit Karahan. Covera
 | --- | --- | --- |
 | Updates | The fork reads its own trust file. Versioned installer URLs are pinned to this repository. Both Minisign and ML-DSA-65 signatures are required. | A compromised signing environment can still publish malicious code. Authenticode is a separate identity check. |
 | Distribution | Build and test jobs are read-only. A main-only environment signs verified inputs. A separate publishing job has write access. Inherited workflows are inert. | Review each workflow and action revision before running it with privileged credentials. |
-| MCP | Same-account pipe, no remote listener. IP disclosure needs a second local grant. Revoking AI access resets that grant. Results are paged and read-only. | Other programs under the same user can ask for data. PID reuse can make a sampled name stale. |
+| MCP | Same-account pipe, no remote listener. Live IP disclosure and TCP history require separate grants. Revoking AI access resets both. Results are paged and read-only. | Programs under the same user can ask for data. PID reuse can make a sampled name stale. Saved IP addresses are sensitive. See [privacy](PRIVACY.md). |
 | Service | Distinct identifier, pipe, service, runtime folder and installer entry. Elevated options remain explicit. | System-wide Task Manager interception and the PawnIO driver are shared Windows resources. Do not combine competing replacements. |
 | Sensor recovery | Previously, a release change retried a probe following an unclean stop. The skip record now survives upgrades. Tests cover a direct upgrade after a simulated stop. | This mitigates repeat hangs. A first hardware lockup remains possible. Uninstalling the service removes its record. |
 
@@ -20,7 +20,7 @@ Before merging to main, review the dependency and workflow diff. Test rollback a
 
 ### Preview checks at [19ff3ff](https://github.com/theomgdev/Argus-Second-Eye/commit/19ff3ff626c97ce05311c99a70d9d7923286910e)
 
-Local Windows x64 checks passed for 2,444 Rust tests and 388 Node tests. The Rust harness skipped 88 tests including machine-dependent scenarios. The locale check covered 14 catalogs. The update rehearsal used disposable fixtures and rejected changed bytes and missing post-quantum signatures. The offline dashboard was checked against a real two-sample file and a synthetic slowdown. No private traces are published here.
+Local Windows x64 checks passed for 2,444 Rust tests and 388 Node tests. The Rust harness skipped 88 tests including machine-dependent scenarios. The locale check covered 14 catalogs. The update rehearsal used disposable fixtures and rejected changed bytes and missing post-quantum signatures. No private traces are published here.
 
 The [release checklist](RELEASING.md) separates these checks from publication. Consult the Windows jobs for hosted install and removal results. No live kernel stress test or router sign-in was performed on the development machine.
 

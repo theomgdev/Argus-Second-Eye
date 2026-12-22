@@ -71,11 +71,16 @@ mod native {
     use crate::util::AlignedBuf;
 
     pub fn list() -> Vec<Connection> {
+        let mut out = list_tcp();
+        udp4(&mut out);
+        udp6(&mut out);
+        out
+    }
+
+    pub fn list_tcp() -> Vec<Connection> {
         let mut out = Vec::new();
         tcp4(&mut out);
         tcp6(&mut out);
-        udp4(&mut out);
-        udp6(&mut out);
         out
     }
 

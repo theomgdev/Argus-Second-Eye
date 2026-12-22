@@ -286,6 +286,8 @@ pub struct Settings {
     /// user's local pipe; off, the pipe does not exist.
     pub ai_access: bool,
     pub ai_network: bool,
+    /// Separate from permission to read the live table. Never set by import.
+    pub ai_network_history: bool,
     /// Check for updates in the background.
     pub update_check: bool,
     /// Say in a Windows notification that an update waits while the window
@@ -309,7 +311,7 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
-            language: Language::Locale(Locale::EnUs),
+            language: Language::System,
             theme: Theme::default(),
             onboarding: 0,
             seen_version: String::new(),
@@ -337,6 +339,7 @@ impl Default for Settings {
             sensor_setup_pending: false,
             ai_access: false,
             ai_network: false,
+            ai_network_history: false,
             update_check: true,
             update_notify: true,
             update_channel: UpdateChannel::default(),
@@ -539,6 +542,40 @@ fn lenient_hotkey<'de, D: serde::Deserializer<'de>>(d: D) -> Result<String, D::E
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn follow_windows_unless_the_user_picked_a_language() {
+        let settings: Settings = serde_json::from_str("{}").unwrap();
+        assert_eq!(settings.language, Language::System);
+        for lang in [Locale::EnUs, Locale::TrTr, Locale::JaJp, Locale::DeDe] {
+            let chosen = Settings {
+                language: Language::Locale(lang),
+                ..Settings::default()
+            };
+            let loaded: Settings = serde_json::from_slice(&saved(&chosen).unwrap()).unwrap();
+            assert_eq!(loaded.language.resolve(), lang);
+        }
+    }
+
+    #[test]
+    fn live_consent_alone_never_records_peers() {
+        let mut s = Settings {
+            ai_access: true,
+            ai_network: true,
+            ..Default::default()
+        };
+        let check = |s: &Settings| SettingsStore::holding(PathBuf::new(), s.clone()).peer_history();
+        assert_eq!(check(&s), (false, false));
+        s.ai_network_history = true;
+        assert_eq!(check(&s), (true, true));
+        s.history_record.process_network = false;
+        assert_eq!(check(&s), (true, false));
+        s.history_record.process_network = true;
+        s.history = false;
+        assert_eq!(check(&s), (true, false));
+        s.ai_network = false;
+        assert_eq!(check(&s), (false, false));
+    }
 
     #[test]
     fn failed_save_does_not_enable_kernel_sensors_in_memory() {
@@ -1485,7 +1522,7 @@ mod tests {
         assert_eq!(
             file,
             serde_json::json!({
-                "language":"system","updateRoute":"auto",
+                "updateRoute":"auto",
                 "theme": "dark", "onboarding": 1, "seenVersion": "0.6.0", "trayInterval": 30000,
                 "historyKeepDays": null,
                 "desktopMonitor": {"locked": true},

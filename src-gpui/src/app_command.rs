@@ -669,6 +669,9 @@ pub enum AppCommand {
     SetAiNetwork {
         enabled: bool,
     },
+    SetAiNetworkHistory {
+        enabled: bool,
+    },
     SetAiAccess {
         enabled: bool,
     },
@@ -1069,6 +1072,7 @@ impl AppReply {
             | "note_version_seen"
             | "set_close_to_tray"
             | "set_ai_network"
+            | "set_ai_network_history"
             | "set_ai_access"
             | "set_tray"
             | "set_desktop_monitor"
@@ -1202,6 +1206,7 @@ impl AppCommand {
             Self::NoteVersionSeen => "note_version_seen",
             Self::SetCloseToTray { .. } => "set_close_to_tray",
             Self::SetAiNetwork { .. } => "set_ai_network",
+            Self::SetAiNetworkHistory { .. } => "set_ai_network_history",
             Self::SetAiAccess { .. } => "set_ai_access",
             Self::AiAccessStatus => "ai_access_status",
             Self::SetTray(_) => "set_tray",
@@ -1627,6 +1632,7 @@ impl AppCommand {
             | Self::SetUpdateNotify { enabled }
             | Self::SetCloseToTray { enabled }
             | Self::SetAiNetwork { enabled }
+            | Self::SetAiNetworkHistory { enabled }
             | Self::SetAiAccess { enabled }
             | Self::SetHotkeyEnabled { enabled }
             | Self::SetAutostart { enabled }

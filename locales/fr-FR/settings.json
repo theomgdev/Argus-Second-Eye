@@ -736,8 +736,10 @@
   "ai": {
     "title": "Autoriser les clients IA",
     "desc": "Les clients IA de cet ordinateur peuvent lire les processus, les performances, l’historique, les services et les éléments de démarrage via MCP. Ils ne peuvent ni arrêter de processus ni modifier les paramètres.",
-    "networkTitle": "Share live network endpoints",
-    "networkDetail": "All local AI clients with access can read process names, IP addresses and ports. Clients may send these to a model provider. No packet contents.",
+    "historyTitle": "Enregistrer et partager l’historique TCP",
+    "historyDetail": "Si l’historique réseau par processus est actif, les noms des processus, les IP et les ports distants sont relevés et conservés en local. Les clients IA peuvent les lire. Les connexions brèves peuvent passer inaperçues.",
+    "networkTitle": "Partager les connexions réseau actives",
+    "networkDetail": "Les clients IA locaux autorisés peuvent lire les noms des processus, les adresses IP et les ports et les transmettre au fournisseur du modèle. Le contenu des paquets est exclu.",
     "scope": "Command lines and account names are excluded. Addresses require separate permission.",
     "guide": "Guide",
     "error": "Impossible d’enregistrer le paramètre : {error}",

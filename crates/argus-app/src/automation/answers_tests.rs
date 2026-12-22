@@ -16,6 +16,7 @@ const NOW: i64 = 1_796_365_925_000;
 const HOME: &str = r"C:\Users\Contoso";
 
 struct Fake {
+    allow_peers: bool,
     snapshot: Option<Arc<Snapshot>>,
     history: Option<PathBuf>,
     services: Result<Vec<ServiceInfo>, String>,
@@ -24,6 +25,9 @@ struct Fake {
 }
 
 impl Sources for Fake {
+    fn peer_history(&self) -> (bool, bool) {
+        (self.allow_peers, false)
+    }
     fn snapshot(&self) -> Option<Arc<Snapshot>> {
         self.snapshot.clone()
     }
@@ -139,6 +143,7 @@ fn machine() -> Fake {
         ..Default::default()
     }];
     Fake {
+        allow_peers: false,
         snapshot: Some(Arc::new(snapshot)),
         history: None,
         services: Ok(services),
@@ -864,6 +869,52 @@ fn an_empty_history_folder_answers_with_nothing_recorded() {
 }
 
 #[test]
+fn history_connections_requires_a_grant_even_for_previously_saved_records() {
+    let dir = std::env::temp_dir().join(format!("argus-mcp-peers-{}", std::process::id()));
+    history::prepare_directory(&dir, None).unwrap();
+    let mut fake = machine();
+    fake.history = Some(dir.clone());
+    let snap = Snapshot {
+        timestamp: NOW,
+        processes: vec![row(45, 0, "sample.exe", 0., 0)],
+        ..Default::default()
+    };
+    let peer = argus_core::connections::Connection {
+        protocol: "tcp",
+        pid: 45,
+        remote_address: Some("192.0.2.10".into()),
+        remote_port: Some(443),
+        local_port: 52345,
+        state: Some("established"),
+        ..Default::default()
+    };
+    history::peers::Recorder::default()
+        .record(&dir, NOW, &snap, &[peer])
+        .unwrap();
+    let query = Query::HistoryConnections {
+        from: NOW - 1,
+        to: NOW + 1,
+        pid: Some(45),
+        address: Some("192.0.2.10".parse().unwrap()),
+        port: Some(443),
+        offset: 0,
+        limit: 5,
+    };
+    assert_eq!(
+        ask(&fake, query.clone()).unwrap_err().0,
+        Refusal::Unavailable
+    );
+    fake.allow_peers = true;
+    let data = ask(&fake, query.clone()).unwrap();
+    assert_eq!(data["observations"][0]["sampledName"], "sample.exe");
+    assert_eq!(data["observations"][0]["remotePort"], 443);
+    assert_eq!(data["recordingEnabled"], false);
+    fake.allow_peers = false;
+    assert_eq!(ask(&fake, query).unwrap_err().0, Refusal::Unavailable);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
 fn endpoint_access_defaults_to_denied_even_for_direct_pipe_requests() {
     let q = Query::Connections {
         pid: None,
@@ -874,4 +925,15 @@ fn endpoint_access_defaults_to_denied_even_for_direct_pipe_requests() {
     };
     assert_eq!(ask(&machine(), q).unwrap_err().0, Refusal::Unavailable);
     assert!(!crate::settings::Settings::default().ai_network);
+    assert!(!crate::settings::Settings::default().ai_network_history);
+    let past = Query::HistoryConnections {
+        from: NOW - 60000,
+        to: NOW,
+        pid: None,
+        port: None,
+        address: None,
+        offset: 0,
+        limit: 10,
+    };
+    assert_eq!(ask(&machine(), past).unwrap_err().0, Refusal::Unavailable);
 }

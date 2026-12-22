@@ -11,7 +11,7 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-pub const PROTOCOL: u32 = 2;
+pub const PROTOCOL: u32 = 3;
 /// The longest request the instance reads.
 pub const MAX_REQUEST: usize = 64 * 1024;
 /// The longest reply the bridge reads.
@@ -83,6 +83,15 @@ pub enum Query {
         listeners: bool,
         limit: usize,
         offset: usize,
+    },
+    HistoryConnections {
+        from: i64,
+        to: i64,
+        pid: Option<u32>,
+        port: Option<u16>,
+        address: Option<std::net::IpAddr>,
+        offset: usize,
+        limit: usize,
     },
     Startup,
 }

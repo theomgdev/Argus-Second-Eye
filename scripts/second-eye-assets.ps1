@@ -27,7 +27,7 @@ foreach ($feed in 'latest.json','latest-v2.json') {
     $p = Start-Process -FilePath $exe -WindowStyle Hidden -ArgumentList @('--argus-verify-update',"$out/$feed",$out) -PassThru -Wait
     if ($p.ExitCode -ne 0) { throw "Native verification rejected $feed" }
 }
-Copy-Item LICENSE,THIRD-PARTY-NOTICES.txt,PRIVACY.md,REVIEW.md,docs-en/second-eye.html,scripts/second-eye-timeline.ps1 "$out/"
+Copy-Item LICENSE,THIRD-PARTY-NOTICES.txt,PRIVACY.md,REVIEW.md "$out/"
 "$env:GITHUB_SHA" | Set-Content "$out/SOURCE.txt"
 $hashes = Get-ChildItem $out -File | Where-Object Name -ne 'SHA256SUMS.txt' | Sort-Object Name | ForEach-Object {
     "$((Get-FileHash -LiteralPath $_.FullName).Hash.ToLowerInvariant())  $($_.Name)"

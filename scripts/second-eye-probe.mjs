@@ -25,7 +25,8 @@ try {
       const msg=(id,method,params)=>({jsonrpc:'2.0',id,method,params});
       const input=[msg(1,'initialize',{protocolVersion:'2025-03-26',clientInfo:{name:'loopback-test',version:'1'},capabilities:{}}),
         msg(undefined,'notifications/initialized',{}),msg(2,'tools/list',{}),
-        msg(3,'tools/call',{name:'list_connections',arguments:{listenersOnly:true,pid:process.pid,port:server.address().port}})]
+        msg(3,'tools/call',{name:'list_connections',arguments:{listenersOnly:true,pid:process.pid,port:server.address().port}}),
+        msg(4,'tools/call',{name:'get_history_connections',arguments:{pid:process.pid}})]
         .map(x=>JSON.stringify(x)).join('\n')+'\n';
       let result;
       for(let retry=0;retry<12;retry++) {
@@ -35,8 +36,13 @@ try {
         const replies=bridge.stdout.trim().split(/\r?\n/).map(line=>JSON.parse(line));
         assert.equal(replies[0].result.serverInfo.name,'argus-second-eye');
         assert(replies[1].result.tools.some(x=>x.name==='list_connections'));
+        assert(replies[1].result.tools.some(x=>x.name==='get_history_connections'));
         result=replies[2].result;
-        if(!result.isError || result.content[0].text.includes('Enable network endpoints'))break;
+        if(!result.isError || result.content[0].text.includes('Enable network endpoints')) {
+          assert.equal(replies[3].result.isError,true);
+          assert.match(replies[3].result.content[0].text,/Enable TCP connection history/);
+          break;
+        }
       }
       if(enabled) {
         assert.equal(result.isError,false, result.isError ? result.content[0].text : undefined);

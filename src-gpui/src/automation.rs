@@ -33,6 +33,7 @@ const ANSWER_TIMEOUT: Duration = Duration::from_secs(60);
 struct Server {
     stopper: user_pipe::Stopper,
     thread: JoinHandle<()>,
+    peer_stop: Option<std::sync::mpsc::Sender<()>>,
 }
 
 struct State {
@@ -65,7 +66,8 @@ pub fn apply(host: &Host, on: bool) {
             return;
         }
         match start(host) {
-            Ok(server) => {
+            Ok(mut server) => {
+                server.configure_peers(host);
                 state.server = Some(server);
                 state.failure = None;
                 log::info!("AI access: listening");
@@ -82,6 +84,7 @@ pub fn apply(host: &Host, on: bool) {
             return;
         };
         server.stopper.stop();
+        drop(server.peer_stop);
         // The thread notes its last answer under the same lock.
         drop(state);
         let _ = server.thread.join();
@@ -91,7 +94,8 @@ pub fn apply(host: &Host, on: bool) {
 
 /// Stops answering at exit, without waiting for an answer in progress.
 pub fn shutdown() {
-    if let Some(server) = state().server.as_ref() {
+    if let Some(server) = state().server.as_mut() {
+        server.peer_stop = None;
         server.stopper.stop();
     }
 }
@@ -186,7 +190,67 @@ fn start(host: &Host) -> Result<Server, u32> {
             }
         })
         .map_err(|_| 8u32)?;
-    Ok(Server { stopper, thread })
+    Ok(Server {
+        stopper,
+        thread,
+        peer_stop: None,
+    })
+}
+
+pub fn configure_peers(host: &Host) {
+    if let Some(server) = state().server.as_mut() {
+        server.configure_peers(host);
+    }
+}
+
+impl Server {
+    fn configure_peers(&mut self, host: &Host) {
+        if !host.settings().peer_history().0 || !host.history_dir().recording_allowed {
+            self.peer_stop = None;
+            return;
+        }
+        if self.peer_stop.is_some() {
+            return;
+        }
+        let (stop, wake) = std::sync::mpsc::channel();
+        let host = host.clone();
+        // No polling when the grant is off. Never block the UI, sampler or
+        // pipe on a socket enumeration or a slow history drive.
+        match std::thread::Builder::new()
+            .name("argus-peer-history".into())
+            .spawn(move || {
+                let mut recorder = argus_core::history::peers::Recorder::default();
+                while matches!(
+                    wake.recv_timeout(Duration::from_secs(5)),
+                    Err(std::sync::mpsc::RecvTimeoutError::Timeout)
+                ) {
+                    if !host.settings().peer_history().1 {
+                        recorder = Default::default();
+                        continue;
+                    }
+                    let sample = host
+                        .latest()
+                        .0
+                        .read()
+                        .unwrap_or_else(|e| e.into_inner())
+                        .clone();
+                    let Some(snapshot) = sample else { continue };
+                    let sockets = argus_core::connections::list_tcp();
+                    let dir = host.history_dir().read();
+                    if !host.settings().peer_history().1
+                        || !matches!(wake.try_recv(), Err(std::sync::mpsc::TryRecvError::Empty))
+                    {
+                        continue;
+                    }
+                    if let Err(e) = recorder.record(&dir, now_ms(), &snapshot, &sockets) {
+                        argus_core::diagnostics::warn("TCP history", format!("{:?}", e.kind()));
+                    }
+                }
+            }) {
+            Ok(_) => self.peer_stop = Some(stop),
+            Err(e) => log::warn!("TCP history worker unavailable: {:?}", e.kind()),
+        }
+    }
 }
 
 fn respond(sources: &HostSources, request: &[u8], bridge: user_pipe::Client) -> Vec<u8> {
@@ -269,6 +333,13 @@ fn cached_client(
 }
 
 impl Sources for HostSources {
+    fn peer_history(&self) -> (bool, bool) {
+        let (grant, recording) = self.host.settings().peer_history();
+        (
+            grant,
+            recording && self.host.history_dir().recording_allowed,
+        )
+    }
     fn endpoints(&self) -> Option<Vec<argus_core::connections::Connection>> {
         let settings = self.host.settings().get();
         (settings.ai_access && settings.ai_network).then(argus_core::connections::list)

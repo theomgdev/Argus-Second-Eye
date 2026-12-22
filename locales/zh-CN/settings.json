@@ -704,8 +704,10 @@
   "ai": {
     "title": "允许 AI 客户端访问",
     "desc": "本机的 AI 客户端可通过 MCP 只读查询进程、性能、历史记录、服务与启动项，不能结束进程或更改设置。",
-    "networkTitle": "Share live network endpoints",
-    "networkDetail": "All local AI clients with access can read process names, IP addresses and ports. Clients may send these to a model provider. No packet contents.",
+    "historyTitle": "记录并分享 TCP 连接历史",
+    "historyDetail": "开启进程网络历史后，在本地保存采样的进程名、远端 IP 地址和端口。AI 客户端可读取记录。短连接可能漏记。",
+    "networkTitle": "分享实时网络连接",
+    "networkDetail": "已获授权的本地 AI 客户端可以读取进程名、IP 地址和端口，并可能将其发送给模型提供商。不分享数据包内容。",
     "scope": "Command lines and account names are excluded. Addresses require separate permission.",
     "guide": "使用说明",
     "error": "无法保存设置：{error}",

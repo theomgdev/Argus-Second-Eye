@@ -35,6 +35,10 @@ pub trait Sources {
     fn history(&self, read: &mut dyn FnMut(&Path));
     /// Whether history is being recorded now.
     fn recording(&self) -> bool;
+    /// Separate opt-in for recording and reading past network peers.
+    fn peer_history(&self) -> (bool, bool) {
+        (false, false)
+    }
     /// A missing grant must not look like an empty connection table.
     fn endpoints(&self) -> Option<Vec<argus_core::connections::Connection>> {
         None
@@ -163,6 +167,53 @@ pub fn answer(query: &Query, sources: &dyn Sources) -> Result<Value, Refused> {
             Ok(endpoint_page(
                 &rows, &snapshot, *pid, *port, *listeners, *offset, *limit,
             ))
+        }
+        Query::HistoryConnections {
+            from,
+            to,
+            pid,
+            port,
+            address,
+            offset,
+            limit,
+        } => {
+            let (grant, recording) = sources.peer_history();
+            if !grant {
+                return Err(unavailable(
+                    "Enable TCP connection history in Settings > AI access.",
+                ));
+            }
+            range(*from, *to)?;
+            if to.abs_diff(*from) > 86_400_000 || !(1..=200).contains(limit) || *port == Some(0) {
+                return Err(invalid(
+                    "Use at most 24 hours, a valid port and a limit of 1 to 200.",
+                ));
+            }
+            let filter = history::peers::Filter {
+                from: *from,
+                to: *to,
+                pid: *pid,
+                port: *port,
+                address: *address,
+                offset: *offset,
+                limit: *limit,
+            };
+            let page = with_history(sources, |dir| history::peers::query(dir, &filter))?
+                .map_err(|_| unavailable("Cannot read TCP connection history."))?;
+            if !sources.peer_history().0 {
+                return Err(unavailable("TCP history access revoked."));
+            }
+            let mut result = json!(page);
+            let time = Times(sources);
+            for (index, row) in page.observations.iter().enumerate() {
+                result["observations"][index]["observedAt"] = json!(time.at(row.observed_ms));
+            }
+            result["recordingEnabled"] = json!(recording);
+            result["offset"] = json!(offset);
+            result["scope"] = json!(
+                "TCP observations every 5s, unchanged sockets repeated after 60s. Samples can miss connections. No direction, payload or per-peer byte counts."
+            );
+            Ok(result)
         }
         Query::Startup => Ok(startup(sources)),
     }

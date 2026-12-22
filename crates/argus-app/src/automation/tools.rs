@@ -169,6 +169,31 @@ const TOOLS: &[Tool] = &[
         required: &[],
     },
     Tool {
+        name: "get_history_connections",
+        description: "Sampled TCP peers on this PC, oldest first. Requires separate TCP history consent. Filter by PID, remote IP address or remote port. Up to 24 hours per call. Process names reflect the latest sample and can be stale. Short connections may be missed. A socket does not establish direction or data transfer. For process totals use get_history_processes.",
+        arguments: || {
+            let mut args = range_arguments();
+            args.extend([
+                (
+                    "pid",
+                    json!({"type":"integer","minimum":0,"maximum":4294967295u64}),
+                ),
+                (
+                    "remotePort",
+                    json!({"type":"integer","minimum":1,"maximum":65535}),
+                ),
+                (
+                    "remoteAddress",
+                    json!({"type":"string","description":"Exact IPv4 or IPv6 address"}),
+                ),
+                ("offset", json!({"type":"integer","minimum":0})),
+                ("limit", limit_argument(50, 200)),
+            ]);
+            args
+        },
+        required: &[],
+    },
+    Tool {
         name: "list_connections",
         description: "Live TCP/UDP endpoints on this PC with PID and last sampled process name. Requires separate network consent. Filter by either port, PID or TCP listeners. UDP has no remote peer. Wildcard listeners alone do not imply exposure or malware. Results may change between pages.",
         arguments: || {
@@ -379,6 +404,37 @@ pub fn query(
             offset: usize::try_from(args.integer("offset")?.unwrap_or(0))
                 .map_err(|_| bad("Invalid offset."))?,
         },
+        "get_history_connections" => {
+            let (from, to) = args.range()?;
+            if to.abs_diff(from) > DAY_MS as u64 {
+                return Err(bad("Ask for up to 24 hours per page."));
+            }
+            Query::HistoryConnections {
+                from,
+                to,
+                pid: args
+                    .integer("pid")?
+                    .map(u32::try_from)
+                    .transpose()
+                    .map_err(|_| bad("Invalid PID."))?,
+                port: args
+                    .integer("remotePort")?
+                    .map(|p| {
+                        u16::try_from(p)
+                            .ok()
+                            .filter(|p| *p != 0)
+                            .ok_or_else(|| bad("Invalid remote port."))
+                    })
+                    .transpose()?,
+                address: args
+                    .text("remoteAddress")?
+                    .map(|a| a.parse().map_err(|_| bad("Invalid IP address.")))
+                    .transpose()?,
+                offset: usize::try_from(args.integer("offset")?.unwrap_or(0))
+                    .map_err(|_| bad("Invalid offset."))?,
+                limit: args.limit(50, 200)?,
+            }
+        }
         "list_startup_items" => Query::Startup,
         _ => return Err(CallError::Unknown),
     })
@@ -478,7 +534,7 @@ impl Args<'_> {
 
     fn range(&self) -> Result<(i64, i64), CallError> {
         let to = self.time("to")?.unwrap_or(self.now);
-        let from = self.time("from")?.unwrap_or(to - DAY_MS);
+        let from = self.time("from")?.unwrap_or(to.saturating_sub(DAY_MS));
         if from >= to {
             return Err(bad("`from` must be before `to`."));
         }
@@ -613,6 +669,13 @@ mod tests {
             ("list_connections", json!({"pid":-1})),
             ("list_connections", json!({"offset":-1})),
             ("list_connections", json!({"limit":201})),
+            ("get_history_connections", json!({"remotePort":0})),
+            (
+                "get_history_connections",
+                json!({"remoteAddress":"localhost"}),
+            ),
+            ("get_history_connections", json!({"offset":-1})),
+            ("get_history_connections", json!({"limit":201})),
             ("list_processes", json!({"limit": 0})),
             ("list_processes", json!({"limit": 101})),
             ("get_process", json!({})),

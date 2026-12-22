@@ -55,6 +55,8 @@ AI clients can call the following tools:
 | `find_history_events` | Time spans in history with elevated CPU, memory, GPU, disk, or network usage or CPU temperature, along with the busiest programs |
 | `get_history_processes` | Per-process average or peak CPU, peak memory, total disk and network traffic, and average GPU over a time range |
 | `get_history_moment` | System readings and the highest-CPU processes recorded at a specific moment |
+| `list_connections` | Current TCP connections and UDP bindings with the live network permission |
+| `get_history_connections` | Recorded TCP observations with the additional history permission. Filter by `pid`, `remoteAddress`, `remotePort`, `from` and `to` over up to 24 hours per query |
 | `list_services` | Status, startup type, and PID of Windows services, with optional status or name filtering |
 | `list_startup_items` | Startup items' name, publisher, location, enabled state, whether administrator permission is required to change them, and program path |
 
@@ -71,7 +73,7 @@ When Argus runs as administrator, responses include data readable with those per
 The following data is never exposed through AI access:
 
 - Process command lines and user account names.
-- Network connections, IP addresses, and MAC addresses.
+- MAC addresses and packet contents. IP addresses require explicit permission. See [TCP history and retention](../../../PRIVACY.md#tcp-connection-history).
 - Hardware serial numbers, as well as disk SMART attributes and health logs. System overview still provides disk model, capacity, volumes, and media type.
 - Open process handles and file locks. Overview and process responses include handle counts only.
 - Command-line arguments and logon accounts of services and startup items.

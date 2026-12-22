@@ -44,6 +44,7 @@ pub(super) fn owned_day(name: &OsStr) -> Option<i64> {
     day_of(name).or_else(|| {
         day_number(
             text.strip_suffix(".proc")
+                .or_else(|| text.strip_suffix(".argus-peers-v1"))
                 .or_else(|| text.strip_suffix(".roll"))
                 .or_else(|| text.strip_suffix(".idx"))
                 .or_else(|| text.strip_suffix(".tail"))

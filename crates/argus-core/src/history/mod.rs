@@ -70,6 +70,7 @@ mod files;
 mod gpu_shares;
 mod index;
 mod lz;
+pub mod peers;
 mod quant;
 mod reading;
 mod recorder;
