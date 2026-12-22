@@ -204,7 +204,7 @@ impl AccessStatus {
     pub fn client_config(&self) -> String {
         let config = serde_json::json!({
             "mcpServers": {
-                "argus": {
+                "argus-second-eye": {
                     "command": self.program,
                     "args": self.args,
                 }
@@ -268,7 +268,7 @@ mod tests {
         let config: Value = serde_json::from_str(&status.client_config()).unwrap();
         assert_eq!(
             config,
-            json!({"mcpServers": {"argus": {"command": r"C:\Program Files\Argus\argus.exe", "args": ["--mcp"]}}})
+            json!({"mcpServers": {"argus-second-eye": {"command": r"C:\Program Files\Argus\argus.exe", "args": ["--mcp"]}}})
         );
     }
 

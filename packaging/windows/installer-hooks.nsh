@@ -12,7 +12,7 @@
 !macroend
 
 !macro NSIS_HOOK_POSTINSTALL
-!if "${BUNDLEID}" == "dev.argus.taskmanager"
+!if "${BUNDLEID}" == "dev.theomgdev.argus.second-eye"
   ; Restart Manager (CheckIfAppIsRunning) closed only $INSTDIR's argus.exe. An
   ; Argus the task manager replacement opened, left in the tray, is a copy in
   ; the service's folder: it would keep the single-instance lock, so every
@@ -50,7 +50,7 @@
 !macroend
 
 !macro NSIS_HOOK_PREUNINSTALL
-!if "${BUNDLEID}" == "dev.argus.taskmanager"
+!if "${BUNDLEID}" == "dev.theomgdev.argus.second-eye"
   ; An installer that uninstalls before upgrading (the base template offers it;
   ; Argus's upgrade in place) runs the old uninstaller in place (with _?=). A
   ; real uninstall, from Apps or from uninstall.exe, runs a copy from %TEMP%.

@@ -7,9 +7,9 @@
   "homepage": "https://github.com/theomgdev/Argus-Second-Eye",
   "community": {
     "url": "https://github.com/theomgdev/Argus-Second-Eye/discussions",
-    "group": "Second Eye",
-    "discord": "https://github.com/theomgdev/Argus-Second-Eye/discussions",
-    "channel": "https://github.com/theomgdev/Argus-Second-Eye/discussions"
+    "group": "https://github.com/theomgdev/Argus-Second-Eye/discussions",
+    "discord": "https://github.com/theomgdev/Argus-Second-Eye/issues",
+    "channel": "https://github.com/theomgdev/Argus-Second-Eye/releases"
   },
   "window": {
     "width": 1000,

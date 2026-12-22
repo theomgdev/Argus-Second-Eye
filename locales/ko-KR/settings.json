@@ -557,7 +557,7 @@
     }
   },
   "about": {
-    "tagline": "빠르고 다양한 정보를 한눈에 보여 주는 Windows 작업 관리자입니다.",
+    "tagline": "Independent Argus fork by Cahit Karahan",
     "admin": "관리자 권한으로 실행 중입니다.",
     "service": "표준 사용자 권한으로 실행 중입니다. 특권 서비스가 연결되어 관리자 권한이 필요한 작업을 대신 수행합니다.",
     "standard": "표준 사용자 권한으로 실행 중입니다. 일부 시스템 프로세스에 대한 정보 조회 및 작업이 제한됩니다.",
@@ -585,16 +585,16 @@
     },
     "community": {
       "title": "피드백 및 커뮤니티",
-      "groupTitle": "QQ 그룹(중국어)",
-      "desc": "QQ 그룹(번호: {group})에 참여해 문제를 제보하거나 기능을 제안하고, 다른 사용자와 사용 경험을 나눌 수 있습니다(중국어).",
-      "join": "QQ 그룹 참여",
-      "copy": "그룹 번호 복사",
-      "number": "그룹 번호"
+      "groupTitle": "GitHub Discussions",
+      "desc": "Second Eye · {group}",
+      "join": "Discuss",
+      "copy": "Copy link",
+      "number": "URL"
     },
     "channel": {
-      "title": "Telegram 채널",
-      "desc": "Telegram 채널 ‘{channel}’에서 새 버전과 프로젝트 소식을 받아볼 수 있습니다.",
-      "join": "채널 참여",
+      "title": "Releases",
+      "desc": "Second Eye · {channel}",
+      "join": "Releases",
       "copy": "링크 복사",
       "link": "채널 링크"
     },
@@ -641,9 +641,9 @@
       "row": "{name}: {value}"
     },
     "discord": {
-      "title": "공식 Discord 서버",
-      "join": "서버 참여",
-      "link": "Discord 초대 링크"
+      "title": "GitHub Issues",
+      "join": "Issues",
+      "link": "URL"
     }
   },
   "sensors": {
@@ -736,7 +736,7 @@
       "desc": "이 지시문을 복사해 명령을 실행하거나 파일을 편집할 수 있는 AI 클라이언트에 보내면, 클라이언트가 자체 MCP 구성에 Argus를 추가합니다.",
       "copy": "지시문 복사",
       "what": "지시문",
-      "text": "Argus를 로컬 MCP 서버(이름 argus, 전송 방식 stdio, 명령 `{program}`, 인수 `{args}`)로 이 AI 클라이언트의 MCP 구성에 추가하고, 변경 사항이 적용되도록 다시 불러오는 방법을 설명해 주세요."
+      "text": "Argus Second Eye를 로컬 MCP 서버(이름 argus-second-eye, 전송 방식 stdio, 명령 `{program}`, 인수 `{args}`)로 이 AI 클라이언트의 MCP 구성에 추가하고, 변경 사항이 적용되도록 다시 불러오는 방법을 설명해 주세요."
     }
   },
   "fonts": {

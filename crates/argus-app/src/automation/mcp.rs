@@ -147,7 +147,7 @@ impl Session {
         json!({
             "protocolVersion": version,
             "capabilities": {"tools": {"listChanged": false}},
-            "serverInfo": {"name": "argus", "version": env!("CARGO_PKG_VERSION")},
+            "serverInfo": {"name": "argus-second-eye", "version": env!("CARGO_PKG_VERSION")},
             "instructions": INSTRUCTIONS,
         })
     }
@@ -281,7 +281,10 @@ mod tests {
         assert_eq!(replies.len(), 4);
         assert_eq!(replies[0]["id"], 1);
         assert_eq!(replies[0]["result"]["protocolVersion"], "2025-06-18");
-        assert_eq!(replies[0]["result"]["serverInfo"]["name"], "argus");
+        assert_eq!(
+            replies[0]["result"]["serverInfo"]["name"],
+            "argus-second-eye"
+        );
         assert!(replies[0]["result"]["capabilities"]["tools"].is_object());
         assert_eq!(replies[1]["id"], "two");
         assert!(!replies[1]["result"]["tools"].as_array().unwrap().is_empty());

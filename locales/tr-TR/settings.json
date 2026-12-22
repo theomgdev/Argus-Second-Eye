@@ -578,7 +578,7 @@
     }
   },
   "about": {
-    "tagline": "Hızlı, modern ve bilgi dolu bir Windows görev yöneticisi.",
+    "tagline": "Cahit Karahan · Windows için bağımsız Argus sürümü",
     "admin": "Yönetici olarak çalışıyor.",
     "service": "Standart kullanıcı olarak çalışıyor. Ayrıcalıklı hizmet bağlı ve yönetici hakları gerektiren eylemleri yürütüyor.",
     "standard": "Standart kullanıcı olarak çalışıyor. Bazı sistem işlemlerine ait bilgiler ve eylemler sınırlı.",
@@ -606,16 +606,16 @@
     },
     "community": {
       "title": "Geri bildirim ve topluluk",
-      "groupTitle": "QQ grubu (Çince)",
-      "desc": "Sorun bildirmek, özellik önermek veya diğer kullanıcılarla deneyim paylaşmak için {group} QQ grubuna katılın (Çince).",
-      "join": "QQ grubuna katıl",
-      "copy": "Grup numarasını kopyala",
-      "number": "Grup numarası"
+      "groupTitle": "GitHub Discussions",
+      "desc": "Second Eye · {group}",
+      "join": "Tartışmalar",
+      "copy": "Bağlantıyı kopyala",
+      "number": "URL"
     },
     "channel": {
-      "title": "Telegram kanalı",
-      "desc": "Sürüm güncellemeleri ve proje haberleri için {channel} Telegram kanalına katılın.",
-      "join": "Kanala katıl",
+      "title": "Sürümler",
+      "desc": "Second Eye · {channel}",
+      "join": "Sürümler",
       "copy": "Bağlantıyı kopyala",
       "link": "Kanal bağlantısı"
     },
@@ -662,9 +662,9 @@
       "row": "{name}: {value}"
     },
     "discord": {
-      "title": "Resmî Discord sunucusu",
-      "join": "Sunucuya katıl",
-      "link": "Discord davet bağlantısı"
+      "title": "GitHub Issues",
+      "join": "Sorunlar",
+      "link": "URL"
     }
   },
   "sensors": {
@@ -760,7 +760,7 @@
       "desc": "Bu talimatı kopyalayıp komut çalıştırabilen veya dosya düzenleyebilen bir yapay zekâ istemcisine gönderin; istemci Argus'u kendi MCP yapılandırmasına ekler.",
       "copy": "Talimatı kopyala",
       "what": "Talimat",
-      "text": "Argus'u yerel bir MCP sunucusu olarak (ad argus, aktarım stdio, komut `{program}`, bağımsız değişkenler `{args}`) bu yapay zekâ istemcisinin MCP yapılandırmasına ekle ve değişikliğin geçerli olması için nasıl yeniden yükleneceğini açıkla."
+      "text": "Argus Second Eye'u yerel bir MCP sunucusu olarak (ad argus-second-eye, aktarım stdio, komut `{program}`, bağımsız değişkenler `{args}`) bu yapay zekâ istemcisinin MCP yapılandırmasına ekle ve değişikliğin geçerli olması için nasıl yeniden yükleneceğini açıkla."
     }
   },
   "fonts": {

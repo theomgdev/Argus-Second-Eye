@@ -178,6 +178,9 @@ impl Help {
     /// latest release, which the website builds from its tag.
     pub fn url(self, homepage: &str, locale: Locale) -> String {
         let (zh, en) = self.sections();
+        if homepage == "https://github.com/theomgdev/Argus-Second-Eye" {
+            return format!("{homepage}/blob/main/{en}");
+        }
         let chinese = matches!(locale, Locale::ZhCn | Locale::ZhTw);
         let (section, base) = if chinese {
             (zh, "/docs/")

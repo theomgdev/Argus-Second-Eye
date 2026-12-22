@@ -1,0 +1,8 @@
+# Require a deliberate look at trust boundaries.
+/.github/ @theomgdev
+/resources/ @theomgdev
+/crates/argus-service/ @theomgdev
+/crates/argus-app/src/automation/ @theomgdev
+/src-gpui/src/update* @theomgdev
+/packaging/ @theomgdev
+/tools/update-signer/ @theomgdev

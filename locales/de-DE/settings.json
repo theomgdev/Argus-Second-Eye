@@ -578,7 +578,7 @@
     }
   },
   "about": {
-    "tagline": "Ein schneller, moderner und informativer Task-Manager für Windows.",
+    "tagline": "Independent Argus fork by Cahit Karahan",
     "admin": "Wird als Administrator ausgeführt.",
     "service": "Wird als Standardbenutzer ausgeführt. Der privilegierte Dienst ist verbunden und führt Aktionen aus, die Administratorrechte erfordern.",
     "standard": "Wird als Standardbenutzer ausgeführt. Informationen und Aktionen für einige Systemprozesse sind begrenzt.",
@@ -606,16 +606,16 @@
     },
     "community": {
       "title": "Feedback und Community",
-      "groupTitle": "QQ-Gruppe (Chinesisch)",
-      "desc": "Treten Sie der QQ-Gruppe {group} bei, um Probleme zu melden, Funktionen vorzuschlagen oder Erfahrungen auszutauschen (auf Chinesisch).",
-      "join": "QQ-Gruppe beitreten",
-      "copy": "Gruppennummer kopieren",
-      "number": "Gruppennummer"
+      "groupTitle": "GitHub Discussions",
+      "desc": "Second Eye · {group}",
+      "join": "Discuss",
+      "copy": "Copy link",
+      "number": "URL"
     },
     "channel": {
-      "title": "Telegram-Kanal",
-      "desc": "Treten Sie dem Telegram-Kanal {channel} bei, um Neuigkeiten zu Versionen und zum Projekt zu erhalten.",
-      "join": "Kanal beitreten",
+      "title": "Releases",
+      "desc": "Second Eye · {channel}",
+      "join": "Releases",
       "copy": "Link kopieren",
       "link": "Kanallink"
     },
@@ -662,9 +662,9 @@
       "row": "{name}: {value}"
     },
     "discord": {
-      "title": "Offizieller Discord-Server",
-      "join": "Server beitreten",
-      "link": "Discord-Einladungslink"
+      "title": "GitHub Issues",
+      "join": "Issues",
+      "link": "URL"
     }
   },
   "sensors": {
@@ -760,7 +760,7 @@
       "desc": "Diese Anweisung kopieren und an einen KI-Client senden, der Befehle ausführen oder Dateien bearbeiten kann; der Client trägt Argus in seine eigene MCP-Konfiguration ein.",
       "copy": "Anweisung kopieren",
       "what": "Anweisung",
-      "text": "Fügen Sie Argus als lokalen MCP-Server (Name argus, Transport stdio, Befehl `{program}`, Argumente `{args}`) zur MCP-Konfiguration dieses KI-Clients hinzu und erklären Sie, wie sie neu geladen wird, damit die Änderung wirksam wird."
+      "text": "Fügen Sie Argus Second Eye als lokalen MCP-Server (Name argus-second-eye, Transport stdio, Befehl `{program}`, Argumente `{args}`) zur MCP-Konfiguration dieses KI-Clients hinzu und erklären Sie, wie sie neu geladen wird, damit die Änderung wirksam wird."
     }
   },
   "fonts": {

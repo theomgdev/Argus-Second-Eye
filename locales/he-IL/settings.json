@@ -585,7 +585,7 @@
     }
   },
   "about": {
-    "tagline": "מנהל משימות ל-Windows מהיר, מודרני ועשיר במידע.",
+    "tagline": "Independent Argus fork by Cahit Karahan",
     "admin": "פועל כמנהל מערכת.",
     "service": "פועל כמשתמש רגיל. השירות בעל ההרשאות מחובר ומבצע פעולות שדורשות זכויות מנהל מערכת.",
     "standard": "פועל כמשתמש רגיל. המידע והפעולות עבור חלק מתהליכי המערכת מוגבלים.",
@@ -613,16 +613,16 @@
     },
     "community": {
       "title": "משוב וקהילה",
-      "groupTitle": "קבוצת QQ (בסינית)",
-      "desc": "הצטרפות לקבוצת QQ {group} לדיווח על בעיות, הצעת תכונות או שיתוף חוויות עם משתמשים אחרים (בסינית).",
-      "join": "הצטרף לקבוצת QQ",
-      "copy": "העתק את מספר הקבוצה",
-      "number": "מספר הקבוצה"
+      "groupTitle": "GitHub Discussions",
+      "desc": "Second Eye · {group}",
+      "join": "Discuss",
+      "copy": "Copy link",
+      "number": "URL"
     },
     "channel": {
-      "title": "ערוץ Telegram",
-      "desc": "הצטרפות לערוץ Telegram {channel} לקבלת עדכוני גרסאות וחדשות הפרויקט.",
-      "join": "הצטרף לערוץ",
+      "title": "Releases",
+      "desc": "Second Eye · {channel}",
+      "join": "Releases",
       "copy": "העתק קישור",
       "link": "הקישור לערוץ"
     },
@@ -669,9 +669,9 @@
       "row": "{name}: {value}"
     },
     "discord": {
-      "title": "שרת Discord הרשמי",
-      "join": "הצטרף לשרת",
-      "link": "קישור ההזמנה ל-Discord"
+      "title": "GitHub Issues",
+      "join": "Issues",
+      "link": "URL"
     }
   },
   "sensors": {
@@ -768,7 +768,7 @@
       "desc": "יש להעתיק הוראה זו ולשלוח אותה ללקוח AI שיכול להריץ פקודות או לערוך קבצים; הלקוח יוסיף את Argus לתצורת ה-MCP שלו.",
       "copy": "העתק הוראה",
       "what": "טקסט ההוראה",
-      "text": "יש להוסיף את Argus כשרת MCP מקומי (שם argus, תעבורה stdio, פקודה `{program}`, ארגומנטים `{args}`) לתצורת ה-MCP של לקוח AI זה, ולהסביר כיצד לטעון אותה מחדש כדי שהשינוי ייכנס לתוקף."
+      "text": "יש להוסיף את Argus Second Eye כשרת MCP מקומי (שם argus-second-eye, תעבורה stdio, פקודה `{program}`, ארגומנטים `{args}`) לתצורת ה-MCP של לקוח AI זה, ולהסביר כיצד לטעון אותה מחדש כדי שהשינוי ייכנס לתוקף."
     }
   },
   "fonts": {

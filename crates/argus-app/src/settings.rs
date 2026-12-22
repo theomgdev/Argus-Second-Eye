@@ -1485,6 +1485,7 @@ mod tests {
         assert_eq!(
             file,
             serde_json::json!({
+                "language":"system","updateRoute":"auto",
                 "theme": "dark", "onboarding": 1, "seenVersion": "0.6.0", "trayInterval": 30000,
                 "historyKeepDays": null,
                 "desktopMonitor": {"locked": true},

@@ -2113,7 +2113,10 @@ mod tests {
             assert!(address.starts_with(&format!("{repo}/")), "{address}");
         }
         let invite = page(Locale::ZhCn, "discord").unwrap();
-        assert!(invite.starts_with("https://discord.gg/"));
+        assert_eq!(
+            invite,
+            "https://github.com/theomgdev/Argus-Second-Eye/issues"
+        );
         assert_eq!(invite, manifest()["community"]["discord"]);
         assert_eq!(page(Locale::EnUs, "discord"), Some(invite));
         // Nothing else, so a request cannot name an address of its own.

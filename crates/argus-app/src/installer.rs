@@ -910,13 +910,13 @@ mod native {
         text.push_str(&tr!("installer.locationEffect"));
         let default = argus_service::folder::program_files()
             .unwrap_or_else(|| PathBuf::from(r"C:\Program Files"))
-            .join("Argus");
+            .join(crate::config::product_name());
         // The same name directly below this drive's root, unless that is it.
         let example = dir
             .to_str()
             .and_then(|path| path.get(..2))
             .filter(|drive| drive.ends_with(':') && found.root_protected())
-            .map(|drive| PathBuf::from(format!(r"{drive}\Argus")))
+            .map(|drive| PathBuf::from(format!(r"{drive}\{}", crate::config::product_name())))
             .filter(|example| !example.as_os_str().eq_ignore_ascii_case(dir.as_os_str()));
         text.push_str("\n\n");
         text.push_str(&match example {

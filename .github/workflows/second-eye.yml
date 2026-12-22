@@ -54,3 +54,8 @@ jobs:
           path: review/
           retention-days: 14
           if-no-files-found: error
+      - name: Verify install, service, administrator startup and removal
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        shell: pwsh
+        timeout-minutes: 8
+        run: ./scripts/second-eye-disposable.ps1

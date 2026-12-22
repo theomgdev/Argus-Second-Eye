@@ -585,7 +585,7 @@
     }
   },
   "about": {
-    "tagline": "Un administrador de tareas para Windows rápido, moderno y con información detallada.",
+    "tagline": "Independent Argus fork by Cahit Karahan",
     "admin": "Ejecutándose como administrador.",
     "service": "Ejecutándose como usuario estándar. El servicio privilegiado está conectado y realiza acciones que necesitan derechos de administrador.",
     "standard": "Ejecutándose como usuario estándar. La información y las acciones para algunos procesos del sistema son limitadas.",
@@ -613,16 +613,16 @@
     },
     "community": {
       "title": "Comentarios y comunidad",
-      "groupTitle": "Grupo de QQ (chino)",
-      "desc": "Únase al grupo de QQ {group} para comunicar problemas, proponer funciones o compartir experiencias con otros usuarios (en chino).",
-      "join": "Unirse al grupo de QQ",
-      "copy": "Copiar número de grupo",
-      "number": "número de grupo"
+      "groupTitle": "GitHub Discussions",
+      "desc": "Second Eye · {group}",
+      "join": "Discuss",
+      "copy": "Copy link",
+      "number": "URL"
     },
     "channel": {
-      "title": "Canal de Telegram",
-      "desc": "Únase al canal de Telegram {channel} para recibir novedades de las versiones y del proyecto.",
-      "join": "Unirse al canal",
+      "title": "Releases",
+      "desc": "Second Eye · {channel}",
+      "join": "Releases",
       "copy": "Copiar enlace",
       "link": "enlace del canal"
     },
@@ -669,9 +669,9 @@
       "row": "{name}: {value}"
     },
     "discord": {
-      "title": "Servidor oficial de Discord",
-      "join": "Unirse al servidor",
-      "link": "enlace de invitación a Discord"
+      "title": "GitHub Issues",
+      "join": "Issues",
+      "link": "URL"
     }
   },
   "sensors": {
@@ -768,7 +768,7 @@
       "desc": "Copie esta instrucción y envíela a un cliente de IA que pueda ejecutar comandos o editar archivos; el cliente añadirá Argus a su propia configuración de MCP.",
       "copy": "Copiar instrucción",
       "what": "instrucción",
-      "text": "Añada Argus como servidor MCP local (nombre argus, transporte stdio, comando `{program}`, argumentos `{args}`) a la configuración de MCP de este cliente de IA y explique cómo recargarla para que el cambio surta efecto."
+      "text": "Añada Argus Second Eye como servidor MCP local (nombre argus-second-eye, transporte stdio, comando `{program}`, argumentos `{args}`) a la configuración de MCP de este cliente de IA y explique cómo recargarla para que el cambio surta efecto."
     }
   },
   "fonts": {

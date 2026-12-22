@@ -23,6 +23,16 @@
 
 A live table cannot reconstruct a closed connection. Endpoint access never returns packet contents. A client may forward results to its model provider. See [privacy](PRIVACY.md).
 
+## Capture a network timeline
+
+Run PowerShell 7.2+ in the checkout. This example records 30 samples to a new local JSON Lines file. Keep the application open and allow AI access for program rates. Sharing IP addresses is optional.
+
+```powershell
+./scripts/second-eye-timeline.ps1 -Samples 30 -IntervalSeconds 5 -Internet -ArgusExe ./target/release/argus.exe
+```
+
+Omit `-Internet` to avoid the external ICMP and example.com resolver checks. Omit `-ArgusExe` to test the link independently. Use `-Gateway` to name your own modem when the default gateway is a range extender. Each row includes system-wide TCPv4 retransmission deltas and the top five sampled programs when ETW is available. Treat ICMP misses separately from application failures. Resolver timings include OS cache hits. The probe never signs into a modem.
+
 ## Build on Windows
 
 Use Rustup, Visual Studio C++ build tools, the Windows SDK and Node.js 24 or later. The repository pins the Rust toolchain. Run these commands from the checkout.
@@ -41,4 +51,3 @@ The portable executable is `target/release/argus.exe`. With NSIS 3.13 installed,
 English is the initial language. System language and Turkish remain selectable. Second Eye has a distinct application identifier, service, privileged folder and update keys. GitHub is the default source. Upstream changes enter through human-reviewed diffs. Automatic builds cannot publish updates.
 
 The original [user guide](docs-en/guide/README.md) describes the upstream baseline. Fork policies and the network permission above take precedence. Original code and artwork remain credited to their authors. Distributed under [AGPL-3.0-or-later](LICENSE).
-

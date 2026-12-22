@@ -8,9 +8,8 @@
 //! The record is cleared once the machine has run on for `SETTLE` after the
 //! probe began, or the service stops cleanly. A record that a later start
 //! finds means that process ended soon after the probe without a clean stop,
-//! as when the machine hangs or loses power: this release then skips the
-//! probe on this machine. Another release, or reinstalling the service, tries
-//! it again.
+//! as when the machine hangs or loses power. Keep the skip across upgrades.
+//! Only explicit service removal resets it. Unrelated probes can still run.
 //!
 //! The record is written before the caller waits for the bus (`admit`), so
 //! that no file is written while the bus is held, and its time runs from when
@@ -207,7 +206,6 @@ impl Guard {
             .as_ref()
             .and_then(|store| store.load())
             .and_then(|bytes| serde_json::from_slice::<Record>(&bytes).ok())
-            .filter(|record| record.release == release)
             .unwrap_or_default();
         let probes = |names: &[String]| -> Vec<Probe> {
             names.iter().filter_map(|name| Probe::named(name)).collect()
@@ -502,7 +500,7 @@ mod tests {
     }
 
     #[test]
-    fn a_probe_the_process_did_not_outlive_is_skipped_by_the_same_release() {
+    fn a_probe_the_process_did_not_outlive_stays_blocked_across_upgrades() {
         let folder = Folder::default();
         let now = Instant::now();
         let mut first = folder.start("1.0.0");
@@ -520,7 +518,7 @@ mod tests {
             Admission::First
         );
         second.stop();
-        // Skipped for good by this release; another release tries again.
+        // Upgrading the service must not start another crash loop.
         let mut third = folder.start("1.0.0");
         assert_eq!(third.admit(Probe::SuperIo, now), Admission::Skip);
         assert_eq!(
@@ -528,7 +526,17 @@ mod tests {
             Admission::First
         );
         let mut next = folder.start("1.0.1");
-        assert_eq!(run(&mut next, Probe::SuperIo, now), Admission::First);
+        assert_eq!(next.admit(Probe::SuperIo, now), Admission::Skip);
+        assert_eq!(next.admit(Probe::MemoryBus, now), Admission::Skip);
+
+        // A power cut followed directly by an upgrade must also preserve the mark.
+        let other = Folder::default();
+        let mut prior = other.start("1.0.0");
+        assert_eq!(run(&mut prior, Probe::MemoryBus, now), Admission::First);
+        drop(prior);
+        let mut upgraded = other.start("2.0.0");
+        assert_eq!(upgraded.admit(Probe::MemoryBus, now), Admission::Skip);
+        assert_eq!(upgraded.admit(Probe::ChipsetThermal, now), Admission::First);
     }
 
     #[test]
@@ -586,7 +594,17 @@ mod tests {
         let mut next = folder.start("1.0.0");
         assert_eq!(next.admit(Probe::MemoryBus, now), Admission::Skip);
         assert_eq!(next.admit(Probe::ChipsetThermal, now), Admission::Skip);
-        assert_eq!(run(&mut next, Probe::SuperIo, now), Admission::First);
+        assert_eq!(next.admit(Probe::SuperIo, now), Admission::Skip);
+        assert_eq!(next.admit(Probe::MemoryBus, now), Admission::Skip);
+
+        // A power cut followed directly by an upgrade must also preserve the mark.
+        let other = Folder::default();
+        let mut prior = other.start("1.0.0");
+        assert_eq!(run(&mut prior, Probe::MemoryBus, now), Admission::First);
+        drop(prior);
+        let mut upgraded = other.start("2.0.0");
+        assert_eq!(upgraded.admit(Probe::MemoryBus, now), Admission::Skip);
+        assert_eq!(upgraded.admit(Probe::ChipsetThermal, now), Admission::First);
 
         // Without a place to record in, nothing runs.
         let mut nowhere = Guard::load(None, "1.0.0");

@@ -535,7 +535,7 @@
     }
   },
   "about": {
-    "tagline": "快速、現代、資訊豐富的 Windows 工作管理員。",
+    "tagline": "Independent Argus fork by Cahit Karahan",
     "admin": "正在以系統管理員身分執行。",
     "service": "正在以標準權限執行；特殊權限服務已連線，可代為執行需要系統管理員權限的操作。",
     "standard": "正在以標準權限執行，部分系統處理程序的資訊與操作受限。",
@@ -563,16 +563,16 @@
     },
     "community": {
       "title": "交流與意見反應",
-      "groupTitle": "QQ 群",
-      "desc": "加入 QQ 群 {group}，反映問題、提出建議或交流使用心得。",
-      "join": "加入 QQ 群",
-      "copy": "複製群號",
-      "number": "群號"
+      "groupTitle": "GitHub Discussions",
+      "desc": "Second Eye · {group}",
+      "join": "Discuss",
+      "copy": "Copy link",
+      "number": "URL"
     },
     "channel": {
-      "title": "Telegram 頻道",
-      "desc": "加入 Telegram 頻道 {channel}，取得版本更新與專案動態。",
-      "join": "加入頻道",
+      "title": "Releases",
+      "desc": "Second Eye · {channel}",
+      "join": "Releases",
       "copy": "複製連結",
       "link": "頻道連結"
     },
@@ -619,9 +619,9 @@
       "row": "{name}：{value}"
     },
     "discord": {
-      "title": "官方 Discord 伺服器",
-      "join": "加入伺服器",
-      "link": " Discord 邀請連結"
+      "title": "GitHub Issues",
+      "join": "Issues",
+      "link": "URL"
     }
   },
   "sensors": {
@@ -736,7 +736,7 @@
       "desc": "複製以下指令，傳送給可執行命令或編輯檔案的 AI 用戶端，由其將 Argus 寫入自身的 MCP 設定。",
       "copy": "複製指令",
       "what": " AI 指令",
-      "text": "請將 Argus 新增為本機的 MCP 伺服器（名稱 argus，傳輸方式 stdio，命令 `{program}`，參數 `{args}`），寫入目前 AI 用戶端的 MCP 設定，並說明如何重新載入使其生效。"
+      "text": "請將 Argus Second Eye 新增為本機的 MCP 伺服器（名稱 argus-second-eye，傳輸方式 stdio，命令 `{program}`，參數 `{args}`），寫入目前 AI 用戶端的 MCP 設定，並說明如何重新載入使其生效。"
     }
   },
   "fonts": {

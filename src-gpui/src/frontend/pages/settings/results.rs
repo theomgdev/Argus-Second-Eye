@@ -406,7 +406,9 @@ impl Desktop {
                 ToastKind::Error,
                 wrapped("settings.startup.closeToTray.error"),
             ),
-            "set_ai_access" => self.notify_toast(ToastKind::Error, wrapped("settings.ai.error")),
+            "set_ai_network" | "set_ai_access" => {
+                self.notify_toast(ToastKind::Error, wrapped("settings.ai.error"))
+            }
             "set_background_intervals" => {
                 self.notify_toast(ToastKind::Error, wrapped("settings.data.background.error"))
             }
