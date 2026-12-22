@@ -28,4 +28,3 @@ try {
     } finally { Invoke-ReviewBinary $exe @('--argus-service-remove') }
 } finally { Invoke-ReviewBinary (Join-Path $dir 'uninstall.exe') @('/S',"_?=$dir") }
 if ((Test-Path $exe) -or (Get-Service 'ArgusSecondEyePrivileged' -ErrorAction SilentlyContinue)) { throw 'Incomplete removal' }
-

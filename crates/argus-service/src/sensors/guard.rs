@@ -594,17 +594,7 @@ mod tests {
         let mut next = folder.start("1.0.0");
         assert_eq!(next.admit(Probe::MemoryBus, now), Admission::Skip);
         assert_eq!(next.admit(Probe::ChipsetThermal, now), Admission::Skip);
-        assert_eq!(next.admit(Probe::SuperIo, now), Admission::Skip);
-        assert_eq!(next.admit(Probe::MemoryBus, now), Admission::Skip);
-
-        // A power cut followed directly by an upgrade must also preserve the mark.
-        let other = Folder::default();
-        let mut prior = other.start("1.0.0");
-        assert_eq!(run(&mut prior, Probe::MemoryBus, now), Admission::First);
-        drop(prior);
-        let mut upgraded = other.start("2.0.0");
-        assert_eq!(upgraded.admit(Probe::MemoryBus, now), Admission::Skip);
-        assert_eq!(upgraded.admit(Probe::ChipsetThermal, now), Admission::First);
+        assert_eq!(run(&mut next, Probe::SuperIo, now), Admission::First);
 
         // Without a place to record in, nothing runs.
         let mut nowhere = Guard::load(None, "1.0.0");

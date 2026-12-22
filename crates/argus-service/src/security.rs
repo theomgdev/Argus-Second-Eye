@@ -956,7 +956,7 @@ pub(crate) mod tests {
                 Some(UnsafeTarget::ProtectedDir),
             ),
             (
-                r"c:\program files\argus privileged",
+                r"c:\program files\argus second eye privileged",
                 Some(UnsafeTarget::ProtectedDir),
             ),
             (
