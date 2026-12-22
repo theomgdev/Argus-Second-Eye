@@ -40,3 +40,7 @@ cargo tree --locked --target x86_64-pc-windows-msvc -p argus -e normal,build
 ~~~
 
 The production pnpm audit returned no known vulnerability. These checks cannot assess unknown defects, native installers, vendored modifications or hardware behavior.
+
+### Windows history stress tests
+
+A [parallel Windows run](https://github.com/theomgdev/Argus-Second-Eye/actions/runs/50976103707/job/157372842519) failed in five history storage tests. Four attempted to delete files still held open and one could not immediately reopen a store. The earlier [Windows run](https://github.com/theomgdev/Argus-Second-Eye/actions/runs/50971267288) and two local parallel runs passed. These tests deliberately simulate slow and stalled writes. CI now runs Rust test cases serially on shared Windows disks while preserving internal worker concurrency, timeouts and assertions. This reduces interference between workloads. It does not resolve or rule out delayed file release on a slow disk. Check that case separately before promotion.
