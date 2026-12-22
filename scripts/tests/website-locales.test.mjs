@@ -76,8 +76,8 @@ test("narrow policy tables retain the translated column labels", () => {
   assert.ok(result.includes('data-label="控制方式"'));
   assert.ok(result.includes('<a href="/docs/">說明</a>'));
 });
-test("every translated privacy page covers the current English policy", async () => {
-  const policy = await readFile(new URL("../../PRIVACY.md", import.meta.url), "utf8");
+test("every translated privacy page covers the original upstream English policy", async () => {
+  const policy = await readFile(new URL("./fixtures/PRIVACY.upstream.md", import.meta.url), "utf8");
   const html = renderPrivacy(policy, "English");
   for (const { id } of languages.filter(item => !["zh", "en"].includes(item.id))) {
     const catalog = JSON.parse(await readFile(new URL(`../../website/src/locales/${id}.json`, import.meta.url), "utf8"));

@@ -1,14 +1,14 @@
 {
-  "updated": "Argus {version} sürümüne güncellendi.",
+  "updated": "Argus Second Eye {version} sürümüne güncellendi.",
   "whatsNew": "Yenilikler",
-  "readyToast": "Argus {version} yüklenmeye hazır",
-  "availableToast": "Argus {version} kullanılabilir",
+  "readyToast": "Argus Second Eye {version} yüklenmeye hazır",
+  "availableToast": "Argus Second Eye {version} kullanılabilir",
   "view": "Görüntüle",
   "openDialog": "Yenilikleri gör",
   "button": {
-    "title": "Argus {version} hazır. Yenilikleri görmek ve yüklemek için tıklayın",
-    "availableTitle": "Argus {version} kullanılabilir. Yenilikleri görmek için tıklayın",
-    "downloadingTitle": "Argus {version} indiriliyor. Bittiğinde yüklenebilir. Yenilikleri görmek için tıklayın"
+    "title": "Argus Second Eye {version} hazır. Yenilikleri görmek ve yüklemek için tıklayın",
+    "availableTitle": "Argus Second Eye {version} kullanılabilir. Yenilikleri görmek için tıklayın",
+    "downloadingTitle": "Argus Second Eye {version} indiriliyor. Bittiğinde yüklenebilir. Yenilikleri görmek için tıklayın"
   },
   "badge": {
     "ready": "{version} sürümünü yükle",
@@ -19,11 +19,11 @@
     "dismiss": "Bu sürüm için bana hatırlatma"
   },
   "dialog": {
-    "ready": "Argus {version} hazır",
-    "available": "Argus {version} kullanılabilir",
-    "downloading": "Argus {version} indiriliyor",
+    "ready": "Argus Second Eye {version} hazır",
+    "available": "Argus Second Eye {version} kullanılabilir",
+    "downloading": "Argus Second Eye {version} indiriliyor",
     "installing": "Yükleyici başlatılıyor",
-    "installed": "Argus {version} sürümündeki yenilikler",
+    "installed": "Argus Second Eye {version} sürümündeki yenilikler",
     "current": "Geçerli sürüm",
     "previous": "Güncellemeden önce",
     "next": "Yeni sürüm",
@@ -42,7 +42,7 @@
     "earlier": "Önceki sürümlerin notları GitHub'da.",
     "empty": "Burada gösterilecek sürüm notu yok; GitHub'daki sürümlere bakın.",
     "language": "Bu sürüm notlarının bir kısmı yalnızca Çince olarak mevcut.",
-    "hint": "Yükleme için yönetici izni gerekir. Argus kısa süreliğine kapanır ve yükleme bittiğinde aynı sayfada yeniden açılır.",
+    "hint": "Yükleme için yönetici izni gerekir. Argus Second Eye kısa süreliğine kapanır ve yükleme bittiğinde aynı sayfada yeniden açılır.",
     "portable": "Taşınabilir sürüm otomatik olarak güncellenmez. Yeni sürümü sürüm sayfasından indirin.",
     "github": "GitHub'da görüntüle",
     "website": "Tüm değişiklik günlüğünü web sitesinde görüntüle",
@@ -54,8 +54,8 @@
   },
   "service": {
     "title": "Ayrıcalıklı hizmet güncellensin mi?",
-    "body": "Ayrıcalıklı hizmetin sürümü {serviceVersion}; bu, Argus {version} ile eşleşmiyor. Bazı özellikler çalışmayabilir. Güncelleme için yönetici izni gerekir.",
-    "bodyOlder": "Ayrıcalıklı hizmet daha eski ve Argus {version} ile uyumsuz. Güncellenene kadar hizmete bağlı işlemler ve veriler kullanılamaz. Güncelleme için yönetici izni gerekir.",
+    "body": "Ayrıcalıklı hizmetin sürümü {serviceVersion}; bu, Argus Second Eye {version} ile eşleşmiyor. Bazı özellikler çalışmayabilir. Güncelleme için yönetici izni gerekir.",
+    "bodyOlder": "Ayrıcalıklı hizmet daha eski ve Argus Second Eye {version} ile uyumsuz. Güncellenene kadar hizmete bağlı işlemler ve veriler kullanılamaz. Güncelleme için yönetici izni gerekir.",
     "confirm": "Hizmeti güncelle"
   },
   "notification": {

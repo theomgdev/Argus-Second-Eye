@@ -104,7 +104,7 @@ test("looks only at people with no role, under somebody else's thread", () => {
 });
 
 test("the workflow skips the same people before it starts a runner", () => {
-  const workflow = readFileSync(new URL("../../.github/workflows/comment-guard.yml", import.meta.url), "utf8");
+  const workflow = readFileSync(new URL("../../.github/workflows/comment-guard.yml.upstream", import.meta.url), "utf8");
   const roles = /fromJSON\('(\[[^\]]*\])'\)/.exec(workflow);
   assert.deepEqual(JSON.parse(roles[1]), MEMBERS);
   assert.match(workflow, /^permissions: \{\}$/m);

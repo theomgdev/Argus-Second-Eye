@@ -371,7 +371,7 @@ impl ReleaseSource {
     fn label(&self) -> String {
         match self {
             Self::GitHub => "GitHub".into(),
-            Self::Official => "argustask.com".into(),
+            Self::Official => "GitHub (Second Eye)".into(),
             Self::Proxy(prefix) => Url::parse(prefix)
                 .ok()
                 .and_then(|url| url.host_str().map(str::to_owned))
@@ -1848,12 +1848,12 @@ mod tests {
 
     #[test]
     fn copies_of_the_installation_update_through_the_installer() {
-        let installed = Path::new(r"C:Program FilesArgusargus.exe");
-        let portable = Path::new(r"C:Downloadsargus.exe");
-        let copy = Path::new(r"C:UsersaAppDataLocaladminargus-admin-1.exe");
+        let installed = Path::new(r"C:\Program Files\Argus Second Eye\argus.exe");
+        let portable = Path::new(r"C:\Downloads\argus.exe");
+        let copy = Path::new(r"C:\Users\a\AppData\Local\admin\argus-admin-1.exe");
         assert!(installed_image(installed, Some(installed), None, false));
         assert!(installed_image(
-            Path::new(r"c:program filesargusARGUS.EXE"),
+            Path::new(r"c:\program files\argus second eye\ARGUS.EXE"),
             Some(installed),
             None,
             false

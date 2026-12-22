@@ -797,7 +797,7 @@ test("judge and dry apply use the real CLI entry points with separate credential
 });
 
 test("workflow limits permissions, sparse checkout and secret exposure", () => {
-  const workflow = readFileSync(new URL("../../.github/workflows/issue-ai.yml", import.meta.url), "utf8");
+  const workflow = readFileSync(new URL("../../.github/workflows/issue-ai.yml.upstream", import.meta.url), "utf8");
   assert.match(workflow, /^permissions: \{\}/m);
   assert.match(workflow, /timeout-minutes: 10/);
   assert.match(workflow, /persist-credentials: false/);

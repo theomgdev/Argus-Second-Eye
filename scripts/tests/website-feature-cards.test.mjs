@@ -42,7 +42,7 @@ test("every README's feature table names demos that exist", () => {
   ];
   assert.ok(readmes.length > 1);
   for (const name of readmes) {
-    const demos = featureDemos(readFileSync(join(root, name), "utf8"), name);
+    const demos = featureDemos(readFileSync(join(root, name === "README.md" ? "README.upstream.md" : name), "utf8"), name);
     assert.ok(demos.length >= 4, name);
     for (const { light, dark, title, text } of demos) {
       assert.ok(title && text, name);

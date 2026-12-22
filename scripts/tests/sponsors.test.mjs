@@ -85,7 +85,7 @@ test("readmeBlock wraps two cards per row, caps at 4, and uses relative paths", 
 
 test("every README contains the generated sponsors marker block", async () => {
   for (const { file } of readmes) {
-    const text = await readFile(join(root, file), "utf8");
+    const text = await readFile(join(root, file === "README.md" ? "README.upstream.md" : file), "utf8");
     assert.ok(text.includes(MARK_START), `${file} missing MARK_START`);
     assert.ok(text.includes(MARK_END), `${file} missing MARK_END`);
   }

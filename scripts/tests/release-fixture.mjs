@@ -1,4 +1,4 @@
-// A disposable copy of scripts/release.mjs with its own resources/app.json and
+// A disposable copy of scripts/release.mjs with its own resources/second-eye-trust.json and
 // minisign key, never a release key: script tests sign and check update files
 // the way the release workflow does.
 import assert from "node:assert/strict";
@@ -41,7 +41,7 @@ export async function releaseFixture(t) {
     const global = sign(null, Buffer.concat([signed, Buffer.from(comment)]), privateKey).toString("base64");
     return Buffer.from(`untrusted comment: fixture\n${Buffer.concat([prefix, signed]).toString("base64")}\ntrusted comment: ${comment}\n${global}\n`).toString("base64");
   };
-  const configure = (updater) => writeFile(join(root, "resources/app.json"), JSON.stringify({ updater: { pubkey, ...updater } }));
+  const configure = (updater) => writeFile(join(root, "resources/second-eye-trust.json"), JSON.stringify({ pubkey, ...updater }));
   const run = (...args) =>
     execFileSync(process.execPath, [join(root, "scripts/release.mjs"), ...args], {
       cwd: root,

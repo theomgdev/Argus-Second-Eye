@@ -62,6 +62,7 @@ test("release building retains both channels through serialization and verifies 
   // The last run lists a throwaway post-quantum key and signs the beta with it;
   // the stable release, signed before, has no such signature.
   for (const [beta, hasArm64, pq] of [["1.1.0-beta.1", false, false], ["1.0.0", false, false], ["1.1.0-beta.1", true, false], ["1.1.0-beta.1", true, true]]) {
+    await writeFile(join(root, "resources/second-eye-trust.json"), JSON.stringify({ pubkey, ...(pq && { pqPubkeys: [pqFixture.publicKey] }) }));
     await writeFile(join(root, "resources/app.json"), JSON.stringify({ updater: { pubkey, ...(pq && { pqPubkeys: [pqFixture.publicKey] }) } }));
     const pqSigned = (version, artifact, body) => (pq && version === beta ? { pqSignature: pqSign(artifact, version, body) } : {});
     const f = fixture(beta, hasArm64), upstream = new Map();

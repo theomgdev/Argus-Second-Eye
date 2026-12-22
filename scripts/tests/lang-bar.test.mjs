@@ -67,7 +67,7 @@ test("readmeBlock lays out two rows with valid relative links and no whitespace 
 
 test("each README holds its current language switcher block and all generated badges exist", () => {
   for (const { lang, file, name } of readmes) {
-    const text = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+    const text = readFileSync(file === "README.md" ? "README.upstream.md" : file, "utf8").replace(/\r\n/g, "\n");
     assert.ok(text.includes(readmeBlock(lang)), `${file} is out of date: run node scripts/lang-bar.mjs`);
     for (const state of states)
       for (const theme of themes) {

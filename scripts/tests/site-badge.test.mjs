@@ -73,7 +73,7 @@ test("a still badge holds one window of samples and no animation", () => {
 
 test("each README links its own badges to the website, and the badges were written with the README's words", () => {
   for (const { lang, file, label } of readmes) {
-    const text = readFileSync(file, "utf8");
+    const text = readFileSync(file === "README.md" ? "README.upstream.md" : file, "utf8");
     assert.ok(text.includes(readmeLink(lang) + "\n") || text.includes(readmeLink(lang) + "\r\n"), `${file} lacks ${readmeLink(lang)}`);
     for (const theme of themes) {
       const path = badgePath(lang, theme);

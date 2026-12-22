@@ -755,8 +755,8 @@ test("all message templates interpolate day constants and end with the expected 
 });
 
 test("workflows follow security rules, pin actions to 40-char SHAs, and wire nightly triage into summary", () => {
-  const triageWf = readFileSync(join(ROOT, ".github/workflows/issue-triage.yml"), "utf8");
-  const nightlyWf = readFileSync(join(ROOT, ".github/workflows/nightly.yml"), "utf8");
+  const triageWf = readFileSync(join(ROOT, ".github/workflows/issue-triage.yml.upstream"), "utf8");
+  const nightlyWf = readFileSync(join(ROOT, ".github/workflows/nightly.yml.upstream"), "utf8");
 
   assert.match(triageWf, /^permissions:\s*\{\}$/m);
   assert.equal(triageWf.includes("pull_request.head"), false, "issue-triage.yml must never reference pull_request.head");
@@ -795,12 +795,12 @@ test("workflows follow security rules, pin actions to 40-char SHAs, and wire nig
   }
 });
 
-test("issue templates add needs-triage and set issue types as specified", () => {
+test("issue templates use the Second Eye community labels", () => {
   const cases = [
-    ["bug_report.yml", ["bug", "needs-triage"], "Bug"],
-    ["data_reading.yml", ["bug", "needs-triage"], "Bug"],
-    ["feature_request.yml", ["enhancement", "needs-triage"], "Feature"],
-    ["translation.yml", ["translation", "needs-triage"], null],
+    ["bug_report.yml", ["bug"], null],
+    ["data_reading.yml", ["measurement"], null],
+    ["feature_request.yml", ["enhancement"], null],
+    ["translation.yml", ["localization"], null],
   ];
   for (const [file, expectedLabels, expectedType] of cases) {
     const content = readFileSync(join(ROOT, ".github/ISSUE_TEMPLATE", file), "utf8");

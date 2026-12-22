@@ -1,14 +1,14 @@
 {
-  "updated": "تم تحديث Argus إلى الإصدار {version}.",
+  "updated": "تم تحديث Argus Second Eye إلى الإصدار {version}.",
   "whatsNew": "الجديد",
-  "readyToast": "الإصدار {version} من Argus جاهز للتثبيت",
-  "availableToast": "الإصدار {version} من Argus متاح",
+  "readyToast": "الإصدار {version} من Argus Second Eye جاهز للتثبيت",
+  "availableToast": "الإصدار {version} من Argus Second Eye متاح",
   "view": "عرض",
   "openDialog": "عرض الجديد",
   "button": {
-    "title": "الإصدار {version} من Argus جاهز. انقر لعرض الجديد وتثبيته",
-    "availableTitle": "الإصدار {version} من Argus متاح. انقر لعرض الجديد",
-    "downloadingTitle": "جارٍ تنزيل الإصدار {version} من Argus. يمكن تثبيته عند الانتهاء. انقر لعرض الجديد"
+    "title": "الإصدار {version} من Argus Second Eye جاهز. انقر لعرض الجديد وتثبيته",
+    "availableTitle": "الإصدار {version} من Argus Second Eye متاح. انقر لعرض الجديد",
+    "downloadingTitle": "جارٍ تنزيل الإصدار {version} من Argus Second Eye. يمكن تثبيته عند الانتهاء. انقر لعرض الجديد"
   },
   "badge": {
     "ready": "تثبيت {version}",
@@ -19,11 +19,11 @@
     "dismiss": "عدم التذكير بهذا الإصدار"
   },
   "dialog": {
-    "ready": "الإصدار {version} من Argus جاهز",
-    "available": "الإصدار {version} من Argus متاح",
-    "downloading": "جارٍ تنزيل الإصدار {version} من Argus",
+    "ready": "الإصدار {version} من Argus Second Eye جاهز",
+    "available": "الإصدار {version} من Argus Second Eye متاح",
+    "downloading": "جارٍ تنزيل الإصدار {version} من Argus Second Eye",
     "installing": "جارٍ بدء برنامج التثبيت",
-    "installed": "الجديد في الإصدار {version} من Argus",
+    "installed": "الجديد في الإصدار {version} من Argus Second Eye",
     "current": "الإصدار الحالي",
     "previous": "قبل التحديث",
     "next": "الإصدار الجديد",
@@ -46,7 +46,7 @@
     "earlier": "ملاحظات الإصدارات السابقة متاحة على GitHub.",
     "empty": "لا توجد ملاحظات إصدار لعرضها هنا؛ راجع الإصدارات على GitHub.",
     "language": "بعض ملاحظات الإصدار هذه متاحة بالصينية فقط.",
-    "hint": "يتطلب التثبيت إذن المسؤول. يُغلق Argus لوقت قصير ثم يُعاد فتحه على الصفحة نفسها عند اكتمال التثبيت.",
+    "hint": "يتطلب التثبيت إذن المسؤول. يُغلق Argus Second Eye لوقت قصير ثم يُعاد فتحه على الصفحة نفسها عند اكتمال التثبيت.",
     "portable": "لا يتحدث الإصدار المحمول تلقائيًا. نزّل الإصدار الجديد من صفحة الإصدارات.",
     "github": "عرض على GitHub",
     "website": "عرض سجل التغييرات الكامل على الموقع",
@@ -58,8 +58,8 @@
   },
   "service": {
     "title": "هل تريد تحديث الخدمة ذات الامتيازات؟",
-    "body": "إصدار الخدمة ذات الامتيازات هو {serviceVersion}، ولا يتطابق مع Argus {version}. قد لا تعمل بعض الميزات. يتطلب التحديث إذن المسؤول.",
-    "bodyOlder": "إصدار الخدمة ذات الامتيازات أقدم ولا يتوافق مع Argus {version}. ستتوقف العمليات والبيانات التي تعتمد على الخدمة حتى التحديث. يتطلب التحديث إذن المسؤول.",
+    "body": "إصدار الخدمة ذات الامتيازات هو {serviceVersion}، ولا يتطابق مع Argus Second Eye {version}. قد لا تعمل بعض الميزات. يتطلب التحديث إذن المسؤول.",
+    "bodyOlder": "إصدار الخدمة ذات الامتيازات أقدم ولا يتوافق مع Argus Second Eye {version}. ستتوقف العمليات والبيانات التي تعتمد على الخدمة حتى التحديث. يتطلب التحديث إذن المسؤول.",
     "confirm": "تحديث الخدمة"
   },
   "notification": {

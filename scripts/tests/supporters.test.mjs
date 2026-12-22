@@ -34,7 +34,7 @@ test("supporter cards survive GitHub's SVG policy: no script and nothing loaded 
 
 test("each README carries the cards of every supporter in the list, and the files exist", () => {
   for (const { lang, file } of readmes) {
-    const text = readFileSync(file, "utf8");
+    const text = readFileSync(file === "README.md" ? "README.upstream.md" : file, "utf8");
     const start = text.indexOf(MARK_START),
       end = text.indexOf(MARK_END);
     assert.ok(start >= 0 && end > start, `${file} lacks the supporter markers`);

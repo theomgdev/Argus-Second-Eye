@@ -124,10 +124,10 @@ const HELP_ZH = `用法：node scripts/release.mjs <命令>
                            把各语言已签名的更新内容与签名合成应用下载的文件（发布工作流使用）
   manifest <版本> <安装包> <签名文件> [<更新内容> <更新内容的签名文件> | --split-notes <目录>]
                            打印应用内更新读取的清单 JSON（发布工作流使用）；--split-notes 时打印
-                           不含更新内容、列出各语言更新内容文件的新清单；resources/app.json 列有
+                           不含更新内容、列出各语言更新内容文件的新清单；resources/second-eye-trust.json 列有
                            后量子公钥时，还放入各文件旁 <文件>.pqsig 中的 ML-DSA 签名，缺少即失败
   check-signature <版本> <文件> <签名文件> [--pq-optional]
-                           用 resources/app.json 中的公钥校验更新签名及其中的版本号；列有后量子公钥时，
+                           用 resources/second-eye-trust.json 中的公钥校验更新签名及其中的版本号；列有后量子公钥时，
                            还校验 <文件>.pqsig 中的 ML-DSA 签名（--pq-optional：没有该文件时跳过）
                            （发布工作流使用）`;
 
@@ -162,11 +162,11 @@ const HELP_EN = `Usage: node scripts/release.mjs <command>
   manifest <version> <installer> <signature file> [<notes> <notes signature file> | --split-notes <folder>]
                            Prints the manifest JSON the in-app updater reads (used by the release workflow);
                            with --split-notes, the manifest without notes that lists the notes files by
-                           language; when resources/app.json lists post-quantum keys, it also carries the ML-DSA
+                           language; when resources/second-eye-trust.json lists post-quantum keys, it also carries the ML-DSA
                            signature in <file>.pqsig beside each file, and a missing one is an error
   check-signature <version> <file> <signature file> [--pq-optional]
                            Verifies an update signature and its signed version with the public key in
-                           resources/app.json; when it lists post-quantum keys, also the ML-DSA signature
+                           resources/second-eye-trust.json; when it lists post-quantum keys, also the ML-DSA signature
                            in <file>.pqsig (--pq-optional: skipped when there is no such file)
                            (used by the release workflow)`;
 

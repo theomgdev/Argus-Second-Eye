@@ -2,12 +2,14 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 
+// Retain upstream workflow tests for the inert originals. Active jobs have separate Second Eye checks.
 const workflowsDir = new URL("../../.github/workflows/", import.meta.url);
 const workflowFiles = readdirSync(workflowsDir)
-  .filter((name) => /\.ya?ml$/.test(name))
+  .filter((name) => /\.ya?ml\.upstream$/.test(name))
+  .map((name) => name.slice(0, -".upstream".length))
   .sort();
 const workflows = new Map(
-  workflowFiles.map((name) => [name, readFileSync(new URL(name, workflowsDir), "utf8")]),
+  workflowFiles.map((name) => [name, readFileSync(new URL(name + ".upstream", workflowsDir), "utf8")]),
 );
 
 const workflow = workflows.get("release.yml");

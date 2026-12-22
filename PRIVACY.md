@@ -2,7 +2,7 @@
 
 The task manager reads Windows processes, services, startup entries, hardware metrics and endpoint tables. History records utilization and process traffic totals locally. Default retention is 30 days or 2 GB. Turn off recording under **Settings → Data and history** to stop writing new samples. Existing records remain until deleted.
 
-## Who can read what?
+## Access by permission
 
 | Permission | Access |
 | --- | --- |

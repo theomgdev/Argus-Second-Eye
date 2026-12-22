@@ -33,6 +33,10 @@ Run PowerShell 7.2+ in the checkout. This example records 30 samples to a new lo
 
 Omit `-Internet` to avoid the external ICMP and example.com resolver checks. Omit `-ArgusExe` to test the link independently. Use `-Gateway` to name your own modem when the default gateway is a range extender. Each row includes system-wide TCPv4 retransmission deltas and the top five sampled programs when ETW is available. Treat ICMP misses separately from application failures. Resolver timings include OS cache hits. The probe never signs into a modem.
 
+Open [the offline viewer](docs-en/second-eye.html) in your local checkout, then drop the recording onto it. Click any point to compare all five tracks. **Try demo** works without a recording.
+
+![Simulated slowdown in the offline timeline](docs-en/second-eye-demo.png)
+
 ## Build on Windows
 
 Use Rustup, Visual Studio C++ build tools, the Windows SDK and Node.js 24 or later. The repository pins the Rust toolchain. Run these commands from the checkout.
