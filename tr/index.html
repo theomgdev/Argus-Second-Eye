@@ -25,8 +25,37 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/logo.svg">
   <link rel="preload" as="font" type="font/woff2" href="../assets/monasans-normal-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css">
-  <script src="../assets/site.js" defer></script>
+  <link rel="stylesheet" href="../assets/site.css?v=2">
+  <script src="../assets/site.js?v=2" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://argussecondeye.cahitkarahan.com/tr/",
+  "inLanguage": "tr",
+  "name": "Argus Second Eye — Windows için açık kaynaklı görev yöneticisi",
+  "description": "Kaynak kullanımındaki artışları ve TCP bağlantılarını işlem bazında inceleyin. Cahit Karahan’ın bağımsız Argus sürümünde salt okunur yapay zekâ erişimi ve imzalı güncellemeler var.",
+  "mainEntity": {
+    "@type": "SoftwareApplication",
+    "@id": "https://argussecondeye.cahitkarahan.com/#software",
+    "name": "Argus Second Eye",
+    "url": "https://argussecondeye.cahitkarahan.com/",
+    "operatingSystem": "Windows",
+    "applicationCategory": "UtilitiesApplication",
+    "isAccessibleForFree": true,
+    "license": "https://github.com/theomgdev/Argus-Second-Eye/blob/main/LICENSE",
+    "sameAs": "https://github.com/theomgdev/Argus-Second-Eye",
+    "isBasedOn": "https://github.com/Ray-lea/Argus",
+    "screenshot": "https://argussecondeye.cahitkarahan.com/assets/processes.png",
+    "maintainer": {
+      "@type": "Person",
+      "@id": "https://cahitkarahan.com/#person",
+      "name": "Cahit Karahan",
+      "url": "https://cahitkarahan.com/tr/"
+    }
+  }
+}
+  </script>
 </head>
 <body id="top">
 <a class="skip" href="#main">İçeriğe geç</a>
@@ -94,7 +123,7 @@
       </div>
       <div class="response" aria-live="polite">
         <div id="past"><code>get_history_connections</code><samp>14:30:05 &nbsp; sync.exe<br>192.0.2.18:443 &nbsp; ESTABLISHED</samp></div>
-        <div id="now" hidden><code>list_connections</code><samp>sync.exe<br>Etkin TCP bağlantısı yok</samp></div>
+        <div id="now"><code>list_connections</code><samp>sync.exe<br>Etkin TCP bağlantısı yok</samp><small class="result-note">Kapanan bağlantı canlı listeden düşer. O sırada kayıt açıksa ve Argus bağlantıyı yakaladıysa adresi geçmişte bulabilirsiniz.</small></div>
       </div>
       <small>Örnek veriler. Beş saniyelik örnekleme kısa bağlantıları kaçırabilir. Paket içeriği ve IP başına veri miktarı kaydedilmez.</small>
     </div>
@@ -145,7 +174,7 @@
 </main>
 <footer class="wrap">
   <a href="https://cahitkarahan.com/tr/" aria-label="Cahit Karahan"><svg class="ck" aria-hidden="true" viewBox="0 0 75 42"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg></a>
-  <p>Türkiye’de Cahit Karahan tarafından geliştiriliyor.<br>Temel aldığı proje <a href="https://github.com/Ray-lea/Argus">Ray-lea/Argus</a> · <a href="https://github.com/theomgdev/Argus-Second-Eye/blob/main/LICENSE">AGPL-3.0-or-later</a></p>
+  <p>Cahit Karahan · <a href="https://cahitkarahan.com/tr/yapay-zeka/">Yapay zekâ projelerim</a><br>Temel aldığı proje <a href="https://github.com/Ray-lea/Argus">Ray-lea/Argus</a> · <a href="https://github.com/theomgdev/Argus-Second-Eye/blob/main/LICENSE">AGPL-3.0-or-later</a></p>
   <a href="https://github.com/theomgdev/Argus-Second-Eye/wiki/Türkçe">Wiki</a>
   <a href="https://github.com/theomgdev/Argus-Second-Eye/discussions">Topluluk</a>
   <a href="https://github.com/theomgdev/Argus-Second-Eye">GitHub <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>

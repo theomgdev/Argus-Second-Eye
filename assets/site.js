@@ -37,6 +37,7 @@ if (preview.showModal) {
 }
 const question = $('.question');
 const historical = question.textContent;
+$('#now').hidden = true;
 $('.choices').hidden = false;
 document.querySelectorAll('[data-mode]').forEach(button => {
   button.onclick = () => {

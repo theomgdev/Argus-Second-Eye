@@ -25,8 +25,37 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/logo.svg">
   <link rel="preload" as="font" type="font/woff2" href="./assets/monasans-normal-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/site.css">
-  <script src="./assets/site.js" defer></script>
+  <link rel="stylesheet" href="./assets/site.css?v=2">
+  <script src="./assets/site.js?v=2" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://argussecondeye.cahitkarahan.com/",
+  "inLanguage": "en",
+  "name": "Argus Second Eye — Open-source task manager for Windows",
+  "description": "Trace resource spikes and TCP connections to Windows processes. An independent fork of Argus maintained by Cahit Karahan, with read-only AI access and signed updates.",
+  "mainEntity": {
+    "@type": "SoftwareApplication",
+    "@id": "https://argussecondeye.cahitkarahan.com/#software",
+    "name": "Argus Second Eye",
+    "url": "https://argussecondeye.cahitkarahan.com/",
+    "operatingSystem": "Windows",
+    "applicationCategory": "UtilitiesApplication",
+    "isAccessibleForFree": true,
+    "license": "https://github.com/theomgdev/Argus-Second-Eye/blob/main/LICENSE",
+    "sameAs": "https://github.com/theomgdev/Argus-Second-Eye",
+    "isBasedOn": "https://github.com/Ray-lea/Argus",
+    "screenshot": "https://argussecondeye.cahitkarahan.com/assets/processes.png",
+    "maintainer": {
+      "@type": "Person",
+      "@id": "https://cahitkarahan.com/#person",
+      "name": "Cahit Karahan",
+      "url": "https://cahitkarahan.com/"
+    }
+  }
+}
+  </script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -94,7 +123,7 @@
       </div>
       <div class="response" aria-live="polite">
         <div id="past"><code>get_history_connections</code><samp>14:30:05 &nbsp; sync.exe<br>192.0.2.18:443 &nbsp; ESTABLISHED</samp></div>
-        <div id="now" hidden><code>list_connections</code><samp>sync.exe<br>No active TCP connections</samp></div>
+        <div id="now"><code>list_connections</code><samp>sync.exe<br>No active TCP connections</samp><small class="result-note">A closed connection disappears from the live list. You can still find it in History if recording was on and Argus sampled it.</small></div>
       </div>
       <small>Illustrative data. Five-second samples can miss brief connections. Packet contents and bytes per IP are unavailable.</small>
     </div>
@@ -145,7 +174,7 @@
 </main>
 <footer class="wrap">
   <a href="https://cahitkarahan.com/" aria-label="Cahit Karahan"><svg class="ck" aria-hidden="true" viewBox="0 0 75 42"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg></a>
-  <p>Maintained by Cahit Karahan in Türkiye.<br>Built on <a href="https://github.com/Ray-lea/Argus">Ray-lea/Argus</a> · <a href="https://github.com/theomgdev/Argus-Second-Eye/blob/main/LICENSE">AGPL-3.0-or-later</a></p>
+  <p>Maintained by Cahit Karahan · <a href="https://cahitkarahan.com/ai-engineering/">My AI engineering work</a><br>Built on <a href="https://github.com/Ray-lea/Argus">Ray-lea/Argus</a> · <a href="https://github.com/theomgdev/Argus-Second-Eye/blob/main/LICENSE">AGPL-3.0-or-later</a></p>
   <a href="https://github.com/theomgdev/Argus-Second-Eye/wiki/">Wiki</a>
   <a href="https://github.com/theomgdev/Argus-Second-Eye/discussions">Discussions</a>
   <a href="https://github.com/theomgdev/Argus-Second-Eye">GitHub <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
