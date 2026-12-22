@@ -17,3 +17,9 @@ This is a focused, AI-assisted source review maintained by Cahit Karahan. Covera
 Check the [build and test runs](https://github.com/theomgdev/Argus-Second-Eye/actions/workflows/second-eye.yml) for the exact commit. Compare artifacts only against checksums from that same run. The original publisher's signatures apply only to upstream binaries.
 
 Before promoting a release, review the dependency and workflow diff, test the installer and rollback on disposable Windows hosts, check the elevated service and Task Manager recovery, verify update acceptance and rejection, and record hardware coverage. No claim of a full dependency audit, independent penetration test or malware detection certification is made.
+
+### Preview checks at [19ff3ff](https://github.com/theomgdev/Argus-Second-Eye/commit/19ff3ff626c97ce05311c99a70d9d7923286910e)
+
+Local Windows x64 checks passed for 2,444 Rust tests and 388 Node tests. The Rust harness skipped 88 tests including machine-dependent scenarios. The locale check covered 14 catalogs. The update rehearsal used disposable fixtures and rejected changed bytes and missing post-quantum signatures. The offline dashboard was checked against a real two-sample file and a synthetic slowdown. No private traces are published here.
+
+The [release checklist](RELEASING.md) separates these checks from publication. Consult the Windows jobs for hosted install and removal results. No live kernel stress test or router sign-in was performed on the development machine.
