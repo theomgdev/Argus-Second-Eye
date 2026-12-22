@@ -48,10 +48,10 @@ fn registry_string(
 }
 pub(super) fn original(id: &str, current: &Path) -> PathBuf {
     use windows::Win32::System::Registry::HKEY_LOCAL_MACHINE;
-    if id != "dev.argus.taskmanager" || !crate::taskmgr::is_interface_copy(current) {
+    if id != "dev.theomgdev.argus.second-eye" || !crate::taskmgr::is_interface_copy(current) {
         return current.into();
     }
-    let key = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Argus";
+    let key = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Argus Second Eye";
     let found = (|| {
         let folder = registry_string(HKEY_LOCAL_MACHINE, key, "InstallLocation")?;
         let binary = registry_string(HKEY_LOCAL_MACHINE, key, "MainBinaryName")?;
@@ -284,7 +284,8 @@ fn wanted(targets: &Targets, target: &Path, args: &str) -> bool {
     args.is_empty()
         && (same_path(target, source)
             || is_copy(target, targets.id)
-            || (targets.id == "dev.argus.taskmanager" && crate::taskmgr::is_interface_copy(target)))
+            || (targets.id == "dev.theomgdev.argus.second-eye"
+                && crate::taskmgr::is_interface_copy(target)))
 }
 /// The path and arguments of a loaded shortcut.
 unsafe fn read_link(link: &IShellLinkW) -> Result<(PathBuf, String)> {
@@ -466,10 +467,11 @@ mod tests {
 
     #[test]
     fn only_what_starts_the_moved_launcher_follows_it() {
-        let id = "dev.argus.taskmanager";
-        let account = r"dev.argus.taskmanager\S-1-5-21-1-2-3-1001\argus-launcher.exe";
-        let moved = PathBuf::from(r"C:\Program Files\Argus Runtime").join(account);
-        let launcher = PathBuf::from(r"C:\Program Files\Argus Privileged\runtime").join(account);
+        let id = "dev.theomgdev.argus.second-eye";
+        let account = r"dev.theomgdev.argus.second-eye\S-1-5-21-1-2-3-1001\argus-launcher.exe";
+        let moved = PathBuf::from(r"C:\Program Files\Argus Second Eye Runtime").join(account);
+        let launcher =
+            PathBuf::from(r"C:\Program Files\Argus Second Eye Privileged\runtime").join(account);
         let entry =
             |program: &Path| format!("\"{}\" --argus-launch {id} --hidden", program.display());
         assert_eq!(
@@ -503,7 +505,7 @@ mod tests {
             "",
             "--hidden",
             "--argus-launch other",
-            "--argus-launch dev.argus.taskmanager --x",
+            "--argus-launch dev.theomgdev.argus.second-eye --x",
         ] {
             assert!(!wanted(&follow, &moved, args), "{args}");
         }

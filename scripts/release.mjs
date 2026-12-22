@@ -72,7 +72,7 @@ const MAX_NOTES_BYTES = 4 * 1024 * 1024;
 /** The sections a summarized translation keeps besides the introduction (summarized in release-notes.ts). */
 const SUMMARY_KINDS = ["breaking", "upgrade", "known"];
 /** Links in the notes when the repository's own address is unknown (no `origin` remote). */
-const UPSTREAM_REPO = "https://github.com/Ray-lea/Argus";
+const UPSTREAM_REPO = "https://github.com/theomgdev/Argus-Second-Eye";
 
 /**
  * The line that links the editions, as at the top of the READMEs: `shown`
@@ -172,7 +172,7 @@ const HELP_EN = `Usage: node scripts/release.mjs <command>
 
 const HELP = t(HELP_ZH, HELP_EN);
 
-const APP_CONF = "resources/app.json";
+const APP_CONF = "resources/second-eye-trust.json";
 
 function fail(message) {
   console.error(`${t("[错误]", "[error]")} ${message}`);
@@ -773,14 +773,14 @@ const notSemver = (version) => t(`「${version}」不是有效的语义化版本
 
 /** Without it the released app can verify, and therefore install, no update. */
 function requirePubkey() {
-  if (!JSON.parse(read(APP_CONF)).updater?.pubkey) fail(noPubkey());
+  if (!JSON.parse(read(APP_CONF))?.pubkey) fail(noPubkey());
   pqConfig();
 }
 
 /** The post-quantum keys the app is built with (none before they are set up). */
 function pqConfig() {
   try {
-    return readPqConfig(JSON.parse(read(APP_CONF)).updater);
+    return readPqConfig(JSON.parse(read(APP_CONF)));
   } catch (e) {
     fail(t(`${APP_CONF} 中的后量子公钥配置有误：${e.message}`, `The post-quantum key settings in ${APP_CONF} are wrong: ${e.message}`));
   }
@@ -1069,7 +1069,7 @@ function cmdCheckSignature(rawArgs) {
     );
   // Tauri stores both as base64 of the minisign text files.
   const lines = (base64) => Buffer.from(base64.trim(), "base64").toString("utf8").split("\n");
-  const pubkey = JSON.parse(read(APP_CONF)).updater?.pubkey || fail(noPubkey());
+  const pubkey = JSON.parse(read(APP_CONF))?.pubkey || fail(noPubkey());
   // Public key: algorithm (2) + key id (8) + Ed25519 key (32).
   const pk = Buffer.from(lines(pubkey)[1], "base64");
   // Signature: algorithm (2) + key id (8) + Ed25519 signature (64), then the

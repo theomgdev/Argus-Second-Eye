@@ -75,6 +75,34 @@ impl Desktop {
                 "MCP".to_owned(),
             ],
         ));
+        if on {
+            let network = self.setting_toggle(
+                "aiNetwork",
+                "settings.ai.networkTitle",
+                self.held.settings.ai_network,
+                |enabled| crate::app_command::AppCommand::SetAiNetwork { enabled },
+                window,
+                cx,
+            );
+            cards.push(SectionCard::new(
+                self.setting(
+                    "aiNetwork",
+                    self.glyph("BotIcon"),
+                    label("settings.ai.networkTitle"),
+                    Some(
+                        div()
+                            .child(label("settings.ai.networkDetail"))
+                            .into_any_element(),
+                    ),
+                    None,
+                    vec![network],
+                ),
+                [
+                    label("settings.ai.networkTitle"),
+                    label("settings.ai.networkDetail"),
+                ],
+            ));
+        }
         // How it stands and how a client is set up matter only while it is on.
         cards.push(self.ai_status_card(on).folded("aiAccessStatus", on));
         cards.push(self.ai_prompt_card(cx).folded("aiAccessPrompt", on));

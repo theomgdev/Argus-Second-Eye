@@ -862,3 +862,16 @@ fn an_empty_history_folder_answers_with_nothing_recorded() {
     );
     let _ = std::fs::remove_dir_all(dir);
 }
+
+#[test]
+fn endpoint_access_defaults_to_denied_even_for_direct_pipe_requests() {
+    let q = Query::Connections {
+        pid: None,
+        port: None,
+        listeners: false,
+        offset: 0,
+        limit: 20,
+    };
+    assert_eq!(ask(&machine(), q).unwrap_err().0, Refusal::Unavailable);
+    assert!(!crate::settings::Settings::default().ai_network);
+}

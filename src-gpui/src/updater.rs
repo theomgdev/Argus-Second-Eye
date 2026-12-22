@@ -40,9 +40,10 @@ use serde::{Deserialize, Serialize};
 use crate::settings::{UpdateChannel, UpdateRoute};
 
 /// The upstream repository and its official release distribution hosts.
-pub(crate) const REPO: &str = "https://github.com/Ray-lea/Argus";
-const OFFICIAL_FEEDS: &str = "https://update.argustask.com";
-const OFFICIAL_DOWNLOADS: &str = "https://dl.argustask.com";
+pub(crate) const REPO: &str = "https://github.com/theomgdev/Argus-Second-Eye";
+const OFFICIAL_FEEDS: &str =
+    "https://github.com/theomgdev/Argus-Second-Eye/releases/latest/download";
+const OFFICIAL_DOWNLOADS: &str = "https://github.com/theomgdev/Argus-Second-Eye/releases/download";
 /// Public GitHub proxies that served release downloads byte for byte when
 /// they were picked (2026-10). They come and go; users can enter their own.
 pub use argus_app::config::PROXY_PRESETS;
@@ -1283,7 +1284,7 @@ fn file_name_for(version: &str, arch: &str) -> Option<String> {
         && version
             .chars()
             .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '+')))
-    .then(|| format!("Argus_{version}_{arch}-setup.exe"))
+    .then(|| format!("Argus-Second-Eye_{version}_{arch}-setup.exe"))
 }
 
 /// Saves a verified installer for later. An older one stays until the new one
@@ -1868,7 +1869,8 @@ mod tests {
             Some(portable),
             false
         ));
-        let interface = Path::new(r"C:\Program Files\Argus Privileged\argus-taskmgr-ui.exe");
+        let interface =
+            Path::new(r"C:\Program Files\Argus Second Eye Privileged\argus-taskmgr-ui.exe");
         assert!(installed_image(interface, Some(installed), None, true));
     }
 
@@ -1877,7 +1879,8 @@ mod tests {
     /// than run an installer that would put another Argus in Program Files.
     #[test]
     fn the_task_manager_copy_of_a_portable_download_stays_portable() {
-        let interface = Path::new(r"C:\Program Files\Argus Privileged\argus-taskmgr-ui.exe");
+        let interface =
+            Path::new(r"C:\Program Files\Argus Second Eye Privileged\argus-taskmgr-ui.exe");
         assert!(!installed_image(interface, None, None, true));
     }
 
@@ -2017,7 +2020,7 @@ mod tests {
         let version = "1.2.3-beta.1";
         for arch in ["x64", "arm64"] {
             let upstream = Url::parse(&format!(
-                "{REPO}/releases/download/v{version}/Argus_{version}_{arch}-setup.exe"
+                "{REPO}/releases/download/v{version}/Argus-Second-Eye_{version}_{arch}-setup.exe"
             ))
             .unwrap();
             let mirror = ReleaseSource::Official
@@ -2158,7 +2161,7 @@ mod tests {
     #[test]
     fn a_direct_download_goes_to_github_only() {
         let (version, arch) = ("1.2.3", "x64");
-        let file = format!("Argus_{version}_{arch}-setup.exe");
+        let file = format!("Argus-Second-Eye_{version}_{arch}-setup.exe");
         let upstream = Url::parse(&format!("{REPO}/releases/download/v{version}/{file}")).unwrap();
         let mirror = Url::parse(&format!("{OFFICIAL_DOWNLOADS}/v{version}/{file}")).unwrap();
         for original in [&upstream, &mirror] {

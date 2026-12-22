@@ -1,7 +1,7 @@
 //! The answers to queries, from what the instance has measured already.
 //!
 //! Left out whatever the query: command lines and environments, account and
-//! domain names, network connections and their addresses, adapters' MAC and
+//! domain names, adapters' MAC and
 //! IP addresses, serial numbers, a service's command line and a startup
 //! item's arguments. Paths write the user's folders as variables
 //! (`format::path`). Disk details (SMART) and file handle scans are no
@@ -35,6 +35,10 @@ pub trait Sources {
     fn history(&self, read: &mut dyn FnMut(&Path));
     /// Whether history is being recorded now.
     fn recording(&self) -> bool;
+    /// A missing grant must not look like an empty connection table.
+    fn endpoints(&self) -> Option<Vec<argus_core::connections::Connection>> {
+        None
+    }
     fn services(&self) -> Result<Vec<ServiceInfo>, String>;
     fn startup(&self) -> Vec<StartupItem>;
     /// Unix milliseconds.
@@ -141,6 +145,24 @@ pub fn answer(query: &Query, sources: &dyn Sources) -> Result<Value, Refused> {
         Query::HistoryMoment { at, limit } => moment(sources, *at, *limit),
         Query::Services { state, name, limit } => {
             services(sources, state.as_deref(), name.as_deref(), *limit)
+        }
+        Query::Connections {
+            pid,
+            port,
+            listeners,
+            limit,
+            offset,
+        } => {
+            if !(1..=200).contains(limit) {
+                return Err(invalid("Bad endpoint limit"));
+            }
+            let rows = sources.endpoints().ok_or_else(|| {
+                unavailable("Enable network endpoints in Settings > AI access on the host.")
+            })?;
+            let snapshot = latest(sources)?;
+            Ok(endpoint_page(
+                &rows, &snapshot, *pid, *port, *listeners, *offset, *limit,
+            ))
         }
         Query::Startup => Ok(startup(sources)),
     }
@@ -921,3 +943,70 @@ fn startup(sources: &dyn Sources) -> Value {
 #[cfg(test)]
 #[path = "answers_tests.rs"]
 mod tests;
+
+fn endpoint_page(
+    rows: &[argus_core::connections::Connection],
+    snapshot: &Snapshot,
+    pid: Option<u32>,
+    port: Option<u16>,
+    listeners: bool,
+    offset: usize,
+    limit: usize,
+) -> Value {
+    let names: std::collections::HashMap<_, _> = snapshot
+        .processes
+        .iter()
+        .map(|p| (p.pid, &p.name))
+        .collect();
+    let mut matched = 0;
+    let mut result = Vec::new();
+    for row in rows {
+        if pid.is_some_and(|p| p != row.pid)
+            || port.is_some_and(|p| p != row.local_port && Some(p) != row.remote_port)
+            || (listeners && row.state != Some("listen"))
+        {
+            continue;
+        }
+        if matched >= offset && result.len() < limit {
+            let broad = row.state == Some("listen")
+                && matches!(row.local_address.as_str(), "0.0.0.0" | "::");
+            result.push(json!({"endpoint":row,"lastSampledName":names.get(&row.pid),"wildcardListener":broad}));
+        }
+        matched += 1;
+    }
+    json!({"matched":matched,"offset":offset,"connections":result,"more":offset.saturating_add(result.len())<matched})
+}
+
+#[test]
+fn endpoint_filters_and_page_bounds() {
+    use argus_core::connections::Connection;
+    let rows = vec![
+        Connection {
+            protocol: "tcp",
+            pid: 4,
+            state: Some("listen"),
+            local_address: "::".into(),
+            local_port: 443,
+            ..Default::default()
+        },
+        Connection {
+            protocol: "tcp",
+            pid: 9,
+            remote_port: Some(443),
+            ..Default::default()
+        },
+    ];
+    let s = Snapshot::default();
+    let page = endpoint_page(&rows, &s, None, Some(443), false, 0, 1);
+    assert_eq!(page["matched"], 2);
+    assert_eq!(page["more"], true);
+    assert_eq!(page["connections"][0]["wildcardListener"], true);
+    assert_eq!(
+        endpoint_page(&rows, &s, Some(9), None, true, 0, 2)["matched"],
+        0
+    );
+    assert_eq!(
+        endpoint_page(&rows, &s, None, None, false, 1, 2)["connections"][0]["endpoint"]["pid"],
+        9
+    );
+}

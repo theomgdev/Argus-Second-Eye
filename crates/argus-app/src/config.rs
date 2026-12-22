@@ -72,8 +72,14 @@ pub fn valid_identifier(identifier: &str) -> bool {
 }
 pub fn manifest() -> &'static serde_json::Value {
     MANIFEST.get_or_init(|| {
-        serde_json::from_str(include_str!("../../../resources/app.json"))
-            .expect("application manifest")
+        let mut config: serde_json::Value =
+            serde_json::from_str(include_str!("../../../resources/app.json"))
+                .expect("application manifest");
+        // The upstream release keys are never trusted by this distribution.
+        config["updater"] =
+            serde_json::from_str(include_str!("../../../resources/second-eye-trust.json"))
+                .expect("Second Eye update trust");
+        config
     })
 }
 pub fn app_title() -> String {

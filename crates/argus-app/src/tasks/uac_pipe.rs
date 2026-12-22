@@ -2,7 +2,7 @@
 //! `SYSTEM`, `TrustedInstaller`), `Enable all privileges`, and the one-shot UAC
 //! helper used when Argus itself runs with standard user rights.
 //!
-//! Security boundary: the background `ArgusPrivileged` service is intentionally
+//! Security boundary: the background `ArgusSecondEyePrivileged` service is intentionally
 //! never used to launch arbitrary programs (`docs/architecture/privileged-service.md`).
 //! Elevated identities run directly when Argus is already elevated, or through
 //! a one-shot `ShellExecuteExW("runas")` helper that receives its request over

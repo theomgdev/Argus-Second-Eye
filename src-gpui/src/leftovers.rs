@@ -19,7 +19,7 @@ pub fn close_copies(identifier: &str) {
     close_other_copies(identifier, 0);
 }
 
-/// Closes verified copies in `Argus Privileged`, skipping `skip_pid` and the
+/// Closes verified copies in `Argus Second Eye Privileged`, skipping `skip_pid` and the
 /// current process so an interactive cleanup window does not terminate itself.
 pub fn close_other_copies(identifier: &str, skip_pid: u32) {
     close_matching(skip_pid, |path| {

@@ -118,7 +118,7 @@ export function bundle(argv = process.argv.slice(2)) {
   verifyPeArchitecture(image, target.arch);
   verifyComctl32Imports(image, readFileSync(join(process.env.SystemRoot ?? "C:\\Windows", "System32", "comctl32.dll")));
   const build = target.cross ? readCrossVersionInfo(binary, version) : readBuildInfo(binary, version);
-  const output = join(profileDir, `bundle/nsis/${metadata.productName}_${build.build}_${target.arch}-setup.exe`);
+  const output = join(profileDir, `bundle/nsis/Argus-Second-Eye_${build.build}_${target.arch}-setup.exe`);
   const directory = join(profileDir, `nsis/${target.arch}`);
   mkdirSync(directory, { recursive: true });
   mkdirSync(dirname(output), { recursive: true });

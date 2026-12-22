@@ -708,7 +708,9 @@
   "ai": {
     "title": "AI クライアントを許可",
     "desc": "このコンピューターの AI クライアントが MCP を通じてプロセス、パフォーマンス、履歴、サービス、スタートアップ項目を読み取れます。プロセスの終了や設定の変更はできません。",
-    "scope": "コマンド ライン、アカウント名、ネットワーク接続とアドレスは提供しません。パス内のユーザー フォルダーは環境変数で表します。",
+    "networkTitle": "Share live network endpoints",
+    "networkDetail": "All local AI clients with access can read process names, IP addresses and ports. Clients may send these to a model provider. No packet contents.",
+    "scope": "Command lines and account names are excluded. Addresses require separate permission.",
     "guide": "使い方",
     "error": "設定を保存できませんでした：{error}",
     "state": {

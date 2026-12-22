@@ -744,7 +744,9 @@
   "ai": {
     "title": "Дозволити клієнтів ШІ",
     "desc": "Клієнти ШІ на цьому комп’ютері можуть через MCP читати відомості про процеси, продуктивність, історію, служби та автозапуск. Вони не можуть завершувати процеси або змінювати налаштування.",
-    "scope": "Командні рядки, назви облікових записів, мережеві з’єднання та адреси не передаються; папки користувачів у шляхах замінено змінними середовища.",
+    "networkTitle": "Share live network endpoints",
+    "networkDetail": "All local AI clients with access can read process names, IP addresses and ports. Clients may send these to a model provider. No packet contents.",
+    "scope": "Command lines and account names are excluded. Addresses require separate permission.",
     "guide": "Посібник",
     "error": "Не вдалося зберегти налаштування: {error}",
     "state": {

@@ -5,7 +5,7 @@
 //!
 //! Two things hold throughout: the task starts a copy that is there, and the
 //! records the launcher reads (`located`) name a copy that is there. Argus 0.5
-//! and earlier kept the account's folder in `Program Files\Argus Runtime`:
+//! and earlier kept the account's folder in `Program Files\Argus Second Eye Runtime`:
 //! the first grant or maintenance of this version moves it into the protected
 //! folder, and only then deletes the old one.
 
@@ -183,7 +183,7 @@ impl Steps for Runtime<'_> {
 
     fn follow(&mut self) -> Result<()> {
         // An older replacement copy must also learn the new startup policy.
-        if self.id == "dev.argus.taskmanager" {
+        if self.id == "dev.theomgdev.argus.second-eye" {
             let service = crate::layout::root()?;
             if service.exists() {
                 let _guard = security::protect_directory(&service, &service)?;

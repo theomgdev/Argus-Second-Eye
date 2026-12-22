@@ -285,6 +285,7 @@ pub struct Settings {
     /// Answer AI clients' read-only questions (`argus --mcp`) over the
     /// user's local pipe; off, the pipe does not exist.
     pub ai_access: bool,
+    pub ai_network: bool,
     /// Check for updates in the background.
     pub update_check: bool,
     /// Say in a Windows notification that an update waits while the window
@@ -308,7 +309,7 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
-            language: Language::default(),
+            language: Language::Locale(Locale::EnUs),
             theme: Theme::default(),
             onboarding: 0,
             seen_version: String::new(),
@@ -335,10 +336,11 @@ impl Default for Settings {
             kernel_sensors: false,
             sensor_setup_pending: false,
             ai_access: false,
+            ai_network: false,
             update_check: true,
             update_notify: true,
             update_channel: UpdateChannel::default(),
-            update_route: UpdateRoute::default(),
+            update_route: UpdateRoute::Direct,
             update_proxy: crate::config::PROXY_PRESETS[0].into(),
             whats_new: true,
             hardware_acceleration: true,

@@ -736,7 +736,9 @@
   "ai": {
     "title": "אפשר לקוחות AI",
     "desc": "לקוחות AI במחשב זה יכולים לקרוא תהליכים, ביצועים, היסטוריה, שירותים ופריטי אתחול באמצעות MCP. הם אינם יכולים לסיים תהליכים או לשנות הגדרות.",
-    "scope": "שורות פקודה, שמות חשבונות, חיבורי רשת וכתובות אינם נכללים; תיקיות משתמש בנתיבים מוצגות כמשתני סביבה.",
+    "networkTitle": "Share live network endpoints",
+    "networkDetail": "All local AI clients with access can read process names, IP addresses and ports. Clients may send these to a model provider. No packet contents.",
+    "scope": "Command lines and account names are excluded. Addresses require separate permission.",
     "guide": "מדריך",
     "error": "לא ניתן היה לשמור את ההגדרה: {error}",
     "state": {

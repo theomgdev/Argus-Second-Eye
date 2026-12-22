@@ -950,7 +950,12 @@ pub fn set_ai_access(
     apply: impl FnOnce(bool),
 ) -> Result<(), String> {
     store
-        .update(|s| s.ai_access = value)
+        .update(|s| {
+            s.ai_access = value;
+            if !value {
+                s.ai_network = false;
+            }
+        })
         .map_err(|e| os_message::io_error(&e))?;
     apply(value);
     Ok(())
@@ -1389,6 +1394,12 @@ pub fn quit(shell: &dyn ShellPort) {
 /// The website's page at `path` in the language `locale`: Simplified Chinese
 /// at the root and every other language in its own folder.
 pub fn website_page(homepage: &str, locale: Locale, path: &str) -> String {
+    if homepage == "https://github.com/theomgdev/Argus-Second-Eye" {
+        return match path {
+            "/download/" | "/changelog/" => format!("{homepage}/releases"),
+            _ => homepage.into(),
+        };
+    }
     let folder = match locale {
         Locale::ZhCn => "",
         Locale::ZhTw => "/zh-TW",
@@ -1418,6 +1429,13 @@ pub fn project_page(
     locale: Locale,
     page: &str,
 ) -> Option<String> {
+    if homepage == "https://github.com/theomgdev/Argus-Second-Eye" {
+        match page {
+            "guide" => return Some(format!("{repository}/wiki")),
+            "aiAccess" => return Some(format!("{repository}/wiki/Network-access")),
+            _ => {}
+        }
+    }
     let docs = if matches!(locale, Locale::ZhCn | Locale::ZhTw) {
         "/docs"
     } else {

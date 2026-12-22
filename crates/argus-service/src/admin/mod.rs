@@ -147,7 +147,7 @@ fn root(id: &str) -> Result<PathBuf> {
     }
     Ok(crate::layout::runtime()?.join(id))
 }
-/// Where Argus 0.5 and earlier kept them: `Program Files\Argus Runtime\<id>`.
+/// Where Argus 0.5 and earlier kept them: `Program Files\Argus Second Eye Runtime\<id>`.
 fn legacy_root(id: &str) -> Result<PathBuf> {
     if !valid_id(id) {
         return Err(87);
@@ -1082,7 +1082,7 @@ fn remove_runtime(id: &str) -> Result<()> {
     let mut result = Ok(());
     for root in [root(id)?, legacy_root(id)?] {
         result = result.and(remove_runtime_in(&root));
-        // The shared `runtime` (`Argus Runtime`) goes with its last
+        // The shared `runtime` (`Argus Second Eye Runtime`) goes with its last
         // identifier, including one an earlier version left empty. An empty
         // folder never fails the uninstall.
         remove_empty_runtime(&root);
@@ -1339,7 +1339,7 @@ mod tests {
         ] {
             assert!(!valid_id(id));
         }
-        assert!(valid_id("dev.argus.taskmanager.admin-test"));
+        assert!(valid_id("dev.theomgdev.argus.second-eye.admin-test"));
         assert!(!image_name("argus-admin-../../other.exe"));
         assert!(image_name(
             "argus-admin-12345678-1234-1234-1234-123456789abc.exe"

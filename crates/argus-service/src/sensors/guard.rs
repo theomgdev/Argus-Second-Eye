@@ -466,7 +466,7 @@ mod tests {
 
     impl Folder {
         fn record(&self) -> PathBuf {
-            PathBuf::from(r"C:\Program Files\Argus Privileged").join(FILES[0])
+            PathBuf::from(r"C:\Program Files\Argus Second Eye Privileged").join(FILES[0])
         }
 
         fn start(&self, release: &'static str) -> Guard {

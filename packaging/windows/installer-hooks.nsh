@@ -31,7 +31,7 @@
   ; another one. Argus reads the service's state itself when it starts, says
   ; that it is damaged and offers the repair. Never blocks the install.
   ClearErrors
-  ReadRegStr $1 HKLM "SYSTEM\CurrentControlSet\Services\ArgusPrivileged" "ImagePath"
+  ReadRegStr $1 HKLM "SYSTEM\CurrentControlSet\Services\ArgusSecondEyePrivileged" "ImagePath"
   ${IfNot} ${Errors}
     !insertmacro ARGUS_TEXT $2 ArgusServiceUpdating
     DetailPrint "$2"
@@ -76,14 +76,14 @@
     ; may have deleted the registration and left its files: those go without a
     ; question. --argus-service-remove does only that then, and returns 0.
     ClearErrors
-    ReadRegStr $1 HKLM "SYSTEM\CurrentControlSet\Services\ArgusPrivileged" "ImagePath"
+    ReadRegStr $1 HKLM "SYSTEM\CurrentControlSet\Services\ArgusSecondEyePrivileged" "ImagePath"
     ${If} ${Errors}
       ExecWait '"$INSTDIR\${MAINBINARYNAME}.exe" --argus-service-remove'
     ${EndIf}
 
     !insertmacro ARGUS_TEXT $2 ArgusRemoveService
     ClearErrors
-    ReadRegStr $1 HKLM "SYSTEM\CurrentControlSet\Services\ArgusPrivileged" "ImagePath"
+    ReadRegStr $1 HKLM "SYSTEM\CurrentControlSet\Services\ArgusSecondEyePrivileged" "ImagePath"
     ${IfNot} ${Errors}
     ${AndIf} ${Cmd} `MessageBox MB_YESNO|MB_ICONQUESTION "$2" /SD IDYES IDYES`
       ClearErrors

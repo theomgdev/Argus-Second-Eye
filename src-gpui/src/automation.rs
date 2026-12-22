@@ -269,6 +269,10 @@ fn cached_client(
 }
 
 impl Sources for HostSources {
+    fn endpoints(&self) -> Option<Vec<argus_core::connections::Connection>> {
+        let settings = self.host.settings().get();
+        (settings.ai_access && settings.ai_network).then(argus_core::connections::list)
+    }
     fn snapshot(&self) -> Option<Arc<Snapshot>> {
         self.host
             .latest()
@@ -414,7 +418,8 @@ mod tests {
     fn a_copy_names_the_program_it_was_made_from() {
         let installed = PathBuf::from(r"C:\Program Files\Argus\argus.exe");
         let portable = PathBuf::from(r"D:\Contoso\Argus\argus.exe");
-        let interface = PathBuf::from(r"C:\Program Files\Argus Privileged\argus-taskmgr-ui.exe");
+        let interface =
+            PathBuf::from(r"C:\Program Files\Argus Second Eye Privileged\argus-taskmgr-ui.exe");
         let admin = PathBuf::from(r"D:\Contoso\Copies\argus-admin.exe");
         let found = |path: &PathBuf| {
             let path = path.clone();

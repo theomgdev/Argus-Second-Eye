@@ -744,7 +744,9 @@
   "ai": {
     "title": "Разрешить доступ ИИ-клиентам",
     "desc": "ИИ-клиенты на этом компьютере могут через MCP читать процессы, производительность, историю, службы и элементы автозагрузки. Завершать процессы и менять настройки они не могут.",
-    "scope": "Командные строки, имена учётных записей, сетевые подключения и адреса не передаются; папки пользователя в путях заменяются переменными среды.",
+    "networkTitle": "Share live network endpoints",
+    "networkDetail": "All local AI clients with access can read process names, IP addresses and ports. Clients may send these to a model provider. No packet contents.",
+    "scope": "Command lines and account names are excluded. Addresses require separate permission.",
     "guide": "Инструкция",
     "error": "Не удалось сохранить настройку: {error}.",
     "state": {

@@ -699,7 +699,8 @@ mod tests {
     fn recovery_revokes_only_the_exact_argus_value_without_runtime_records() {
         let scratch = Scratch::new();
         let path = format!(r"{}\taskmgr.exe", scratch.0);
-        let expected = super::super::replacement(Path::new(r"C:\Program Files\Argus Privileged"));
+        let expected =
+            super::super::replacement(Path::new(r"C:\Program Files\Argus Second Eye Privileged"));
         // An absent key stays absent, including repeated recovery attempts.
         remove_owned_in(HKEY_CURRENT_USER, &path, &expected).unwrap();
         assert!(

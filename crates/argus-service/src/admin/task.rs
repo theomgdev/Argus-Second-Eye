@@ -403,10 +403,11 @@ mod tests {
         diagnostics::capture_helper_failures();
 
         // A failed registration names the protected program, whose folder is
-        // the account SID: `Argus Runtime\<id>\<SID>\argus-admin-<guid>.exe`.
-        let runtime = Path::new(r"C:\Program Files\Argus Runtime\dev.argus.taskmanager")
-            .join(sid)
-            .join("argus-admin-12345678-1234-1234-1234-123456789abc.exe");
+        // the account SID: `Argus Second Eye Runtime\<id>\<SID>\argus-admin-<guid>.exe`.
+        let runtime =
+            Path::new(r"C:\Program Files\Argus Second Eye Runtime\dev.theomgdev.argus.second-eye")
+                .join(sid)
+                .join("argus-admin-12345678-1234-1234-1234-123456789abc.exe");
         diagnostics::warn(
             "administrator task registration context",
             registration_facts(
@@ -425,7 +426,7 @@ mod tests {
             .find(|entry| entry.message.contains("registration context"))
             .expect("registration context");
         assert!(registration.message.contains(
-            r"Argus Runtime\\dev.argus.taskmanager\\<SID>\\argus-admin-12345678-1234-1234-1234-123456789abc.exe"
+            r"Argus Second Eye Runtime\\dev.theomgdev.argus.second-eye\\<SID>\\argus-admin-12345678-1234-1234-1234-123456789abc.exe"
         ));
 
         for field in [
@@ -529,11 +530,11 @@ mod tests {
 
     #[test]
     fn removal_names_are_scoped_to_the_exact_application_and_a_user_sid() {
-        let id = "dev.argus.taskmanager";
+        let id = "dev.theomgdev.argus.second-eye";
         let sid = "S-1-5-21-1-2-3-1001";
         assert_eq!(task_owner(&name(id, sid), id), Some(sid));
         for other in [
-            name("dev.argus.taskmanager.test", sid),
+            name("dev.theomgdev.argus.second-eye.test", sid),
             name(id, "S-1-5-18"),
             name(id, "S-1-5-32-544"),
             format!("{}-extra", name(id, sid)),
@@ -549,7 +550,10 @@ mod tests {
         assert!(!argus_core::privilege::is_elevated());
         let scheduler = Scheduler::new().unwrap();
         let sid = security::current_sid().unwrap();
-        let id = format!("dev.argus.taskmanager.test.revoke-{}", guid().unwrap());
+        let id = format!(
+            "dev.theomgdev.argus.second-eye.test.revoke-{}",
+            guid().unwrap()
+        );
         let other = format!("{id}-other");
         struct Tasks<'a>(&'a Scheduler, String, String, String);
         impl Drop for Tasks<'_> {
@@ -629,7 +633,10 @@ mod tests {
                 _apartment: Apartment(true),
             }
         };
-        let id = format!("dev.argus.taskmanager.test.com-{}", std::process::id());
+        let id = format!(
+            "dev.theomgdev.argus.second-eye.test.com-{}",
+            std::process::id()
+        );
         let image = std::env::current_exe().unwrap();
         let registered = scheduler.register(&id, &sid, &image);
         println!("registration mode={mode}; result={registered:?}");
@@ -719,7 +726,7 @@ mod tests {
         let computer = std::env::var("COMPUTERNAME").unwrap();
         assert!(account.eq_ignore_ascii_case(&computer));
         let sid = security::account_sid(&format!("{computer}\\{account}")).unwrap();
-        let id = "dev.argus.taskmanager.test.account";
+        let id = "dev.theomgdev.argus.second-eye.test.account";
         let image = std::env::current_exe().unwrap();
         let scheduler = Scheduler::new().unwrap();
         scheduler.register(id, &sid, &image).unwrap();

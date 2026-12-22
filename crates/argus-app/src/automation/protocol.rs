@@ -77,6 +77,13 @@ pub enum Query {
         name: Option<String>,
         limit: usize,
     },
+    Connections {
+        pid: Option<u32>,
+        port: Option<u16>,
+        listeners: bool,
+        limit: usize,
+        offset: usize,
+    },
     Startup,
 }
 

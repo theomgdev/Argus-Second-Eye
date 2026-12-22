@@ -728,7 +728,9 @@
   "ai": {
     "title": "Allow AI clients",
     "desc": "AI clients on this computer can read processes, performance, history, services and startup items through MCP. They cannot end processes or change settings.",
-    "scope": "Command lines, account names, network connections and addresses are left out; user folders in paths appear as environment variables.",
+    "networkTitle": "Share live network endpoints",
+    "networkDetail": "All local AI clients with access can read process names, IP addresses and ports. Clients may send these to a model provider. No packet contents.",
+    "scope": "Command lines and account names are excluded. Addresses require separate permission.",
     "guide": "Guide",
     "error": "Couldn't save the setting: {error}",
     "state": {

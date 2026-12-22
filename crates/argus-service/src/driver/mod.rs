@@ -1191,7 +1191,7 @@ mod tests {
     fn unsafe_driver_paths_report_the_driver_instead_of_the_argus_service() {
         let windows = Path::new(r"C:\Windows");
         let programs = Path::new(r"C:\Program Files");
-        let install_dir = programs.join("Argus Privileged");
+        let install_dir = programs.join("Argus Second Eye Privileged");
         let driver_store = Path::new(r"C:\WINDOWS\System32\DriverStore");
         let repository = Path::new(r"C:\WINDOWS\System32\DriverStore\FileRepository");
 
@@ -1532,7 +1532,7 @@ mod tests {
     fn missing_registered_driver_image_plans_repair_only_when_stopped_and_ancestors_pass() {
         let windows = Path::new(r"C:\Windows");
         let programs = Path::new(r"C:\Program Files");
-        let install_dir = programs.join("Argus Privileged");
+        let install_dir = programs.join("Argus Second Eye Privileged");
         let system32_image = Path::new(r"C:\Windows\System32\drivers\PawnIO.sys");
         let store_dir =
             Path::new(r"C:\Windows\System32\DriverStore\FileRepository\pawnio.inf_amd64_a");

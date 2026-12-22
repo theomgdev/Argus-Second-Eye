@@ -369,8 +369,10 @@ mod tests {
 
     #[test]
     fn the_name_tells_session_and_user_apart() {
-        let name = name("dev.argus.taskmanager.test").unwrap();
-        assert!(name.starts_with(r"\\.\pipe\Argus.Automation.dev.argus.taskmanager.test."));
+        let name = name("dev.theomgdev.argus.second-eye.test").unwrap();
+        assert!(
+            name.starts_with(r"\\.\pipe\Argus.Automation.dev.theomgdev.argus.second-eye.test.")
+        );
         assert!(name.ends_with(&security::current_sid().unwrap()));
     }
 }

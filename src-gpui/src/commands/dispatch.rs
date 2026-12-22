@@ -225,6 +225,12 @@ pub fn execute(host: &Host, command: AppCommand) -> Result<AppReply, HostActionE
         AppCommand::SetCloseToTray { enabled } => Ok(AppReply::Settings(
             commands::set_close_to_tray(host, enabled)?,
         )),
+        AppCommand::SetAiNetwork { enabled } => {
+            host.settings()
+                .update(|s| s.ai_network = enabled && s.ai_access)
+                .map_err(|e| argus_core::os_message::io_error(&e))?;
+            Ok(AppReply::Settings(super::settings::settings_view(host)))
+        }
         AppCommand::SetAiAccess { enabled } => {
             Ok(AppReply::Settings(commands::set_ai_access(host, enabled)?))
         }

@@ -666,6 +666,9 @@ pub enum AppCommand {
     SetCloseToTray {
         enabled: bool,
     },
+    SetAiNetwork {
+        enabled: bool,
+    },
     SetAiAccess {
         enabled: bool,
     },
@@ -1065,6 +1068,7 @@ impl AppReply {
             | "set_graphics_adapter"
             | "note_version_seen"
             | "set_close_to_tray"
+            | "set_ai_network"
             | "set_ai_access"
             | "set_tray"
             | "set_desktop_monitor"
@@ -1197,6 +1201,7 @@ impl AppCommand {
             Self::SetGraphicsAdapter { .. } => "set_graphics_adapter",
             Self::NoteVersionSeen => "note_version_seen",
             Self::SetCloseToTray { .. } => "set_close_to_tray",
+            Self::SetAiNetwork { .. } => "set_ai_network",
             Self::SetAiAccess { .. } => "set_ai_access",
             Self::AiAccessStatus => "ai_access_status",
             Self::SetTray(_) => "set_tray",
@@ -1621,6 +1626,7 @@ impl AppCommand {
             Self::SetWhatsNew { enabled }
             | Self::SetUpdateNotify { enabled }
             | Self::SetCloseToTray { enabled }
+            | Self::SetAiNetwork { enabled }
             | Self::SetAiAccess { enabled }
             | Self::SetHotkeyEnabled { enabled }
             | Self::SetAutostart { enabled }

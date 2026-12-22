@@ -38,10 +38,10 @@ static REVEAL_TARGET: Mutex<Option<PathBuf>> = Mutex::new(None);
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct PortableCleanupReport {
-    /// The `ArgusPrivileged` service is marked for deletion and waiting for
+    /// The `ArgusSecondEyePrivileged` service is marked for deletion and waiting for
     /// open handles or a Windows restart.
     pub delete_pending: bool,
-    /// A running copy inside `Program Files\Argus Privileged` was scheduled for
+    /// A running copy inside `Program Files\Argus Second Eye Privileged` was scheduled for
     /// deletion on the next Windows restart.
     pub copy_locked: bool,
     /// Data folders requested for removal that still had locked files.

@@ -169,6 +169,26 @@ const TOOLS: &[Tool] = &[
         required: &[],
     },
     Tool {
+        name: "list_connections",
+        description: "Live TCP/UDP endpoints on this PC with PID and last sampled process name. Requires separate network consent. Filter by either port, PID or TCP listeners. UDP has no remote peer. Wildcard listeners alone do not imply exposure or malware. Results may change between pages.",
+        arguments: || {
+            vec![
+                (
+                    "pid",
+                    json!({"type":"integer","minimum":0,"maximum":4294967295u64}),
+                ),
+                (
+                    "port",
+                    json!({"type":"integer","minimum":0,"maximum":65535}),
+                ),
+                ("listenersOnly", json!({"type":"boolean"})),
+                ("offset", json!({"type":"integer","minimum":0})),
+                ("limit", limit_argument(50, 200)),
+            ]
+        },
+        required: &[],
+    },
+    Tool {
         name: "list_startup_items",
         description: "Programs set to start at sign-in or boot, and scheduled tasks that run at set times: whether each is enabled, what starts a scheduled task (triggers: boot, logon, time, daily, weekly, monthly), and whether changing it requires administrator rights (needsAdmin).",
         arguments: Vec::new,
@@ -342,6 +362,22 @@ pub fn query(
             },
             name: args.text("nameContains")?,
             limit: args.limit(50, 300)?,
+        },
+        "list_connections" => Query::Connections {
+            pid: args
+                .integer("pid")?
+                .map(u32::try_from)
+                .transpose()
+                .map_err(|_| bad("Invalid PID."))?,
+            port: args
+                .integer("port")?
+                .map(u16::try_from)
+                .transpose()
+                .map_err(|_| bad("Invalid port."))?,
+            listeners: args.flag("listenersOnly")?,
+            limit: args.limit(50, 200)?,
+            offset: usize::try_from(args.integer("offset")?.unwrap_or(0))
+                .map_err(|_| bad("Invalid offset."))?,
         },
         "list_startup_items" => Query::Startup,
         _ => return Err(CallError::Unknown),
@@ -573,6 +609,10 @@ mod tests {
         for (name, arguments) in [
             ("list_processes", json!({"sort": "cpu"})),
             ("list_processes", json!({"sortBy": "temperature"})),
+            ("list_connections", json!({"port":65536})),
+            ("list_connections", json!({"pid":-1})),
+            ("list_connections", json!({"offset":-1})),
+            ("list_connections", json!({"limit":201})),
             ("list_processes", json!({"limit": 0})),
             ("list_processes", json!({"limit": 101})),
             ("get_process", json!({})),

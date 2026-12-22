@@ -704,7 +704,9 @@
   "ai": {
     "title": "允许 AI 客户端访问",
     "desc": "本机的 AI 客户端可通过 MCP 只读查询进程、性能、历史记录、服务与启动项，不能结束进程或更改设置。",
-    "scope": "不提供命令行、账户名、网络连接与地址；路径中的用户文件夹以环境变量代替。",
+    "networkTitle": "Share live network endpoints",
+    "networkDetail": "All local AI clients with access can read process names, IP addresses and ports. Clients may send these to a model provider. No packet contents.",
+    "scope": "Command lines and account names are excluded. Addresses require separate permission.",
     "guide": "使用说明",
     "error": "无法保存设置：{error}",
     "state": {
