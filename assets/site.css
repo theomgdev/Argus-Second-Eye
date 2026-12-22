@@ -25,12 +25,12 @@ nav{gap:clamp(22px,2.5vw,45px)}
 .ck{width:53px}
 .bar>a:last-of-type{padding-left:clamp(20px,3vw,50px);border-left:1px solid var(--rule)}
 #toggle{display:none}
-.hero{text-align:center;padding:clamp(54px,5vw,98px) 0 0;overflow:clip}
+.hero{text-align:center;padding:clamp(40px,3.6vw,76px) 0 0;overflow:clip}
 h1,h2,h3,p,figure{margin:0}
-h1,h2{font-weight:720;line-height:1.04;letter-spacing:-.077em;text-wrap:balance}
+h1,h2{font-weight:720;line-height:1.04;letter-spacing:-.055em;word-spacing:.025em;text-wrap:balance}
 h1{font-size:clamp(64px,7.75vw,137px);margin:0 auto;padding-right:.08em}
 h1 span,h2 span{color:var(--accent)}
-.hero>p{max-width:32em;margin:22px auto 30px;width:90%;font-size:clamp(18px,1.48vw,25px);line-height:1.45;letter-spacing:-.028em;color:var(--muted);text-wrap:balance}
+.hero>p{max-width:33em;margin:22px auto 30px;width:90%;font-size:clamp(18px,1.48vw,25px);line-height:1.45;letter-spacing:-.028em;color:var(--muted);text-wrap:balance}
 .buttons{justify-content:center;gap:12px;position:relative;z-index:1}
 .btn{justify-content:center;border-radius:9px;padding:0 23px;min-height:54px;gap:12px;background:var(--accent);font-size:16px;font-weight:680;letter-spacing:-.025em;transition:background .15s,border-color .15s}
 .btn svg{width:18px}
@@ -52,8 +52,8 @@ dialog img{width:100%;min-width:1000px;height:auto}
 body:has(dialog[open]){overflow:hidden}
 .wrap{width:min(86%,1180px);margin:auto}
 .split{display:grid;grid-template-columns: .94fr 1.06fr;gap:9%;padding:clamp(75px,8.3vw,150px) 0}
-h2{font-size:clamp(45px,4.1vw,72px);letter-spacing:-.067em;line-height:1.08}
-em{font:460 italic .93em/1.18 Literata,Georgia,serif;letter-spacing:-.063em}
+h2{font-size:clamp(45px,4.1vw,72px);letter-spacing:-.048em;word-spacing:.025em;line-height:1.08}
+em{font:460 italic .93em/1.18 Literata,Georgia,serif;letter-spacing:-.045em}
 h3{font-size:23px;font-weight:675;letter-spacing:-.04em;line-height:1.26}
 .split p{margin:1.1em 0;color:var(--muted);letter-spacing:-.015em;text-wrap:pretty}
 .letter p:first-child{margin-top:0;font-size:clamp(21px,1.7vw,27px);color:var(--ink);letter-spacing:-.037em;line-height:1.46;font-weight:555}
@@ -122,8 +122,8 @@ nav a:hover,.lang a:hover,footer a:hover,summary:hover,.enlarge:hover{color:#bb3
 }
 @media(max-width:620px){
  .bar{gap:15px;height:65px}.brand{gap:6px;font-size:16px}.brand img{width:30px;height:30px}.lang{font-size:13px;gap:5px}
- h1{font-size:clamp(44px,13.8vw,76px);max-width:7em;line-height:.99}
- .hero{padding-top:44px}.hero>p{font-size:17px;margin:20px auto 22px;max-width:24em}
+ h1{font-size:clamp(44px,13.8vw,76px);max-width:7.2em;line-height:.99}
+ .hero{padding-top:34px}.hero>p{font-size:17px;margin:20px auto 22px;max-width:24em}
  .buttons{gap:9px}.btn{padding:0 13px;font-size:14px;gap:8px;min-height:48px}.btn svg{width:16px}
  figure{width:89%;margin-top:52px}.shot{border-radius:5px;box-shadow:0 0 0 3px #fffb,0 0 0 4px #17171533,0 16px 35px -14px #23150b55}
  #signal{height:135%;top:-39%}
@@ -140,8 +140,13 @@ nav a:hover,.lang a:hover,footer a:hover,summary:hover,.enlarge:hover{color:#bb3
 .credit{display:inline-block;font-size:15px;color:var(--muted);letter-spacing:-.015em;margin-bottom:18px}
 .credit b{font-weight:660;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 .credit:hover b{color:#b83300}
-.hero{padding-top:clamp(40px,3.6vw,76px)}
-h1{letter-spacing:-.055em;word-spacing:.025em}
-h2{letter-spacing:-.048em;word-spacing:.025em}
-em{letter-spacing:-.045em}
-@media(max-width:620px){.credit{font-size:13px;margin-bottom:15px}.hero{padding-top:34px}h1{max-width:7.2em}}
+
+.evidence:not([hidden]),.evidence a:not([hidden]){display:flex;align-items:center;flex-wrap:wrap}
+.evidence{margin-top:18px;gap:10px 22px;font-size:15px;font-weight:620;letter-spacing:-.02em}
+.evidence a{gap:6px}
+.evidence a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.evidence svg{width:15px}
+.evidence code{font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:620px){.credit{font-size:13px;margin-bottom:15px}}
+@media(max-width:900px) and (scripting:none){#toggle{display:none}}

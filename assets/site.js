@@ -35,9 +35,12 @@ if (preview.showModal) {
     if (event.target === preview) preview.close();
   };
 }
+const question = $('.question');
+const historical = question.textContent;
 $('.choices').hidden = false;
 document.querySelectorAll('[data-mode]').forEach(button => {
   button.onclick = () => {
+    question.textContent = button.dataset.mode === 'past' ? historical : question.dataset.current;
     document.querySelectorAll('[data-mode]').forEach(item => {
       item.setAttribute('aria-pressed', String(item === button));
       $('#' + item.dataset.mode).hidden = item !== button;
@@ -81,7 +84,7 @@ async function resolveFiles() {
   const response = await fetch('https://api.github.com/repos/' + project + '/releases/latest',
     {credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(6000)});
   if (!response.ok) return;
-  const {tag_name:tag, assets, draft, prerelease} = await response.json();
+  const {tag_name:tag, assets, draft, prerelease, target_commitish:sha, body} = await response.json();
   if (draft || prerelease || !/^v\d+\.\d+\.\d+$/.test(tag)) return;
   const base = 'https://github.com/' + project + '/releases/download/' + tag + '/';
   const files = [...document.querySelectorAll('[data-file]')].map(a =>
@@ -97,5 +100,17 @@ async function resolveFiles() {
   $('.release').href = 'https://github.com/' + project + '/releases/tag/' + tag;
   $('.release strong').firstChild.textContent = tag + ' ';
   $('#hint').hidden = true;
+
+  // Only construct links on this repository. Never insert release Markdown as HTML.
+  if (!/^[a-f0-9]{40}$/.test(sha)) return;
+  const repo = 'https://github.com/' + project;
+  $('#revision').href = repo + '/tree/' + sha;
+  $('#revision code').textContent = sha.slice(0, 7);
+  const run = String(body).match(/\[Checks\]\(https:\/\/github\.com\/theomgdev\/Argus-Second-Eye\/actions\/runs\/([0-9]+)\)/);
+  if (run) {
+    $('#run').href = repo + '/actions/runs/' + run[1];
+    $('#run').hidden = false;
+  }
+  $('.evidence').hidden = false;
 }
 resolveFiles().catch(() => {});
