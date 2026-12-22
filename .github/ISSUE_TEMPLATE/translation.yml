@@ -1,5 +1,5 @@
 name: Language feedback
-description: Suggest a clearer translation
+description: Report a wrong, missing or clipped translation in an existing language
 labels: ["localization"]
 body:
   - type: markdown
@@ -12,8 +12,8 @@ body:
   - type: textarea
     id: observation
     attributes:
-      label: What happened and what did you expect?
-      description: Include reproduction steps, language and enabled permissions where relevant.
+      label: Which language and screen are affected?
+      description: Include the current wording, what you expected and how to find it. Suggest new languages in Discussions.
     validations:
       required: true
   - type: textarea

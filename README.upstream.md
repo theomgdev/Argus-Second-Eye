@@ -1,3 +1,5 @@
+本页保留原版 Argus 的说明。使用 Argus Second Eye 请参阅[项目主页](README.md)和[隐私政策](PRIVACY.md)。
+
 <div align="center">
 
 <img src="resources/logo.svg" width="112" height="112" alt="Argus 标志">
@@ -100,7 +102,7 @@ Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组�
 </tr>
 <tr>
 <td width="50%" valign="top"><b>应用内更新</b><br>稳定版与测试版通道，后台下载，可查看更新说明</td>
-<td width="50%" valign="top"><b>权限与隐私</b><br>标准权限即可查看全部进程；特权服务与管理员运行可按需开启。不含使用遥测与自动崩溃上报（<a href="PRIVACY.md#简体中文">隐私策略</a>）</td>
+<td width="50%" valign="top"><b>权限与隐私</b><br>标准权限即可查看全部进程；特权服务与管理员运行可按需开启。不含使用遥测与自动崩溃上报（<a href="https://github.com/Ray-lea/Argus/blob/fe40cfc07918d2ac4351ac3c384fc4f2dafc2396/PRIVACY.md#简体中文">隐私策略</a>）</td>
 </tr>
 </table>
 
@@ -118,7 +120,7 @@ Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组�
 
 Argus 在本机处理进程、硬件、网络连接与资源占用数据。设置、历史记录和诊断日志保存在本机。Argus 不含使用行为遥测、广告追踪或自动崩溃上报。
 
-自动更新、驱动下载、外部服务与反馈涉及的数据处理方式见[隐私政策](PRIVACY.md#简体中文)（[English](PRIVACY.md#english)）。
+自动更新、驱动下载、外部服务与反馈涉及的数据处理方式见[隐私政策](https://github.com/Ray-lea/Argus/blob/fe40cfc07918d2ac4351ac3c384fc4f2dafc2396/PRIVACY.md#简体中文)（[English](https://github.com/Ray-lea/Argus/blob/fe40cfc07918d2ac4351ac3c384fc4f2dafc2396/PRIVACY.md#english)）。
 
 ## 💻 系统要求
 
@@ -152,6 +154,7 @@ Argus 在本机处理进程、硬件、网络连接与资源占用数据。设�
 | [开发指南](docs/development/README.md) | 开发环境与命令、构建与缓存机制、性能基线与测量方法 |
 | [架构](docs/architecture/README.md) | 系统分层与数据流、技术栈选型、各模块职责 |
 | [设计](docs/design/README.md) | 设计原则、曲线动画实现、窗口外观与材质 |
+| [不在计划内的需求](docs/not-planned.md) | 已评估且不纳入规划的需求 |
 | [已知问题](docs/known-issues.md) | 当前版本的已知限制 |
 | [更新日志](changelog/zh-CN.md) | 历次版本的详细变更 |
 
@@ -184,7 +187,7 @@ Argus 在本机处理进程、硬件、网络连接与资源占用数据。设�
 
 ## 🧭 路线图
 
-已发布的变化见[更新日志](changelog/zh-CN.md)，后续计划见[路线图](docs/roadmap.md)。当前工作包括以下两项。
+已发布的变化见[更新日志](changelog/zh-CN.md)，后续计划见[路线图](docs/roadmap.md)，不纳入规划的需求见[不在计划内的需求](docs/not-planned.md)。当前工作包括以下两项。
 
 - [ ] **硬件传感器扩展**：基于官方 PawnIO 驱动持续扩大消费级硬件的传感器覆盖范围（当前支持见[硬件支持范围](docs/guide/hardware-data.md)）
 - [ ] **快捷键扩展**：区分左右修饰键，支持仅由修饰键或两个普通键组成的组合

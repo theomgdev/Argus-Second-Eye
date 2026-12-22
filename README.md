@@ -12,7 +12,7 @@ Argus Second Eye is a native Windows task manager that lets you go back to the b
 
 *The Processes view in Argus Second Eye 0.10.7, using sample data.*
 
-## Why a second eye?
+## Why I built Second Eye
 
 I wanted [Argus](https://github.com/Ray-lea/Argus) to start with Windows and run as administrator on my own PC. Before granting that access, I had a question. **Who gets to put the next version on my machine?**
 

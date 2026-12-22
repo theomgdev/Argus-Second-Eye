@@ -12,12 +12,14 @@ jobs:
       - name: Compare without executing or merging upstream code
         env:
           GH_TOKEN: ${{ github.token }}
-          BASE: 44461ebd2980238940e4406cdfa9691e69db6ed2
         run: |
           set -eu
           repo=Ray-lea/Argus
           head=$(gh api "repos/$repo/commits/main" --jq .sha)
           [[ "$head" =~ ^[0-9a-f]{40}$ ]]
-          count=$(gh api "repos/$repo/compare/$BASE...$head" --jq .ahead_by)
-          echo "[$count upstream commits to inspect](https://github.com/$repo/compare/$BASE...$head)" >> "$GITHUB_STEP_SUMMARY"
+          # Follow the last shared ancestor, including merges that kept fork-specific files.
+          comparison=$(gh api "repos/$repo/compare/$GITHUB_REPOSITORY_OWNER:main...$head" --jq '[.merge_base_commit.sha, .ahead_by] | @tsv')
+          read -r base count <<< "$comparison"
+          [[ "$base" =~ ^[0-9a-f]{40}$ && "$count" =~ ^[0-9]+$ ]]
+          echo "[$count upstream commits to inspect](https://github.com/$repo/compare/$base...$head)" >> "$GITHUB_STEP_SUMMARY"
           echo "Review workflows, build scripts, locks, privileged code and update trust before porting any change." >> "$GITHUB_STEP_SUMMARY"

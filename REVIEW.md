@@ -4,6 +4,19 @@
 
 This is a focused, AI-assisted source review maintained by Cahit Karahan. Coverage is listed by component. A successful build does not certify security.
 
+## Upstream reviews
+
+### 22 December 2026 · [44461eb to fe40cfc](https://github.com/Ray-lea/Argus/compare/44461ebd2980238940e4406cdfa9691e69db6ed2...fe40cfc07918d2ac4351ac3c384fc4f2dafc2396)
+
+Reviewed the 20 changed files across two commits before merging.
+
+- [095f46e](https://github.com/Ray-lea/Argus/commit/095f46e88d934e4e294f56c0af6cf0a379d9bf22) documents the original project’s scope. The four changes under `website/` register a documentation page and its icon. Second Eye serves its own site from the separate `web` branch.
+- [fe40cfc](https://github.com/Ray-lea/Argus/commit/fe40cfc07918d2ac4351ac3c384fc4f2dafc2396) removes new language requests from the upstream translation form. Second Eye keeps its privacy notice and directs new language proposals to Discussions. All 14 existing translations remain available.
+
+The upstream changes leave Windows code, dependencies, installer, signing keys, update destinations and workflows untouched. We kept our README and contributor guidance, refreshed [the upstream README](README.upstream.md) and marked upstream policy as background. Our [weekly comparison](.github/workflows/nightly.yml) now uses the common ancestor of the two projects. It reports unmerged commits for review without running their code.
+
+## Review scope
+
 | Boundary | What changed or was checked | Remaining exposure |
 | --- | --- | --- |
 | Updates | The fork reads its own trust file. Versioned installer URLs are pinned to this repository. Both Minisign and ML-DSA-65 signatures are required. | A compromised signing environment can still publish malicious code. Authenticode is a separate identity check. |

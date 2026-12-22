@@ -1,3 +1,5 @@
+本頁保留原版 Argus 的說明。使用 Argus Second Eye 請參閱[專案首頁](../README.md)和[隱私權政策](../PRIVACY.md)。
+
 <div align="center">
 
 <img src="../resources/logo.svg" width="112" height="112" alt="Argus 標誌">
@@ -104,7 +106,7 @@ Argus 以 Rust 直接呼叫 Windows 原生介面，使用 GPUI Kit 原生元件�
 </tr>
 <tr>
 <td width="50%" valign="top"><b>應用程式內更新</b><br>穩定版與測試版通道，背景下載，可檢視更新內容</td>
-<td width="50%" valign="top"><b>權限與隱私</b><br>以標準權限即可檢視全部處理程序；特殊權限服務與系統管理員執行可依需要開啟。不含使用遙測與自動當機回報（<a href="../PRIVACY.md#简体中文">隱私權政策</a>，簡體中文）</td>
+<td width="50%" valign="top"><b>權限與隱私</b><br>以標準權限即可檢視全部處理程序；特殊權限服務與系統管理員執行可依需要開啟。不含使用遙測與自動當機回報（<a href="https://github.com/Ray-lea/Argus/blob/fe40cfc07918d2ac4351ac3c384fc4f2dafc2396/PRIVACY.md#简体中文">隱私權政策</a>，簡體中文）</td>
 </tr>
 </table>
 
@@ -122,7 +124,7 @@ Argus 以 Rust 直接呼叫 Windows 原生介面，使用 GPUI Kit 原生元件�
 
 Argus 在本機處理處理程序、硬體、網路連線與資源使用資料。設定、歷程記錄和診斷記錄都儲存在本機。Argus 不含使用行為遙測、廣告追蹤或自動當機回報。
 
-自動更新、驅動程式下載、外部服務與意見回饋涉及的資料處理方式，請參閱[隱私權政策](../PRIVACY.md#简体中文)（[English](../PRIVACY.md#english)）。
+自動更新、驅動程式下載、外部服務與意見回饋涉及的資料處理方式，請參閱[隱私權政策](https://github.com/Ray-lea/Argus/blob/fe40cfc07918d2ac4351ac3c384fc4f2dafc2396/PRIVACY.md#简体中文)（[English](https://github.com/Ray-lea/Argus/blob/fe40cfc07918d2ac4351ac3c384fc4f2dafc2396/PRIVACY.md#english)）。
 
 <a id="system-requirements"></a>
 
@@ -162,6 +164,7 @@ Argus 在本機處理處理程序、硬體、網路連線與資源使用資料�
 | [開發指南](../docs/development/README.md) | 開發環境與命令、建置與快取機制、效能基準與測量方法 |
 | [架構](../docs/architecture/README.md) | 系統分層與資料流、技術選型、各模組職責 |
 | [設計](../docs/design/README.md) | 設計原則、折線動畫、視窗外觀與材質 |
+| [不在計畫內的需求](../docs/not-planned.md) | 已評估且不納入規劃的需求 |
 | [已知問題](../docs/known-issues.md) | 目前版本的已知限制 |
 | [更新記錄](../changelog/zh-TW.md) | 歷次版本的詳細變更 |
 
@@ -198,7 +201,7 @@ Argus 在本機處理處理程序、硬體、網路連線與資源使用資料�
 
 ## 🧭 路線圖
 
-已發布的變更見[更新記錄](../changelog/zh-TW.md)，後續計畫見[路線圖](../docs/roadmap.md)（簡體中文）。目前的工作包括以下兩項。
+已發布的變更見[更新記錄](../changelog/zh-TW.md)，後續計畫見[路線圖](../docs/roadmap.md)（簡體中文），不納入規劃的需求見[不在計畫內的需求](../docs/not-planned.md)（簡體中文）。目前的工作包括以下兩項。
 
 - [ ] **硬體感測器擴充**：透過官方 PawnIO 驅動程式持續擴大消費級硬體的感測器涵蓋範圍；詳見[硬體支援範圍](../docs/guide/hardware-data.md)（簡體中文）。
 - [ ] **快速鍵擴充**：區分左右輔助按鍵，支援僅由輔助按鍵或兩個一般按鍵組成的組合。
