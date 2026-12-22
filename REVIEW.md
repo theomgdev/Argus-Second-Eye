@@ -23,3 +23,20 @@ Before promoting a release, review the dependency and workflow diff, test the in
 Local Windows x64 checks passed for 2,444 Rust tests and 388 Node tests. The Rust harness skipped 88 tests including machine-dependent scenarios. The locale check covered 14 catalogs. The update rehearsal used disposable fixtures and rejected changed bytes and missing post-quantum signatures. The offline dashboard was checked against a real two-sample file and a synthetic slowdown. No private traces are published here.
 
 The [release checklist](RELEASING.md) separates these checks from publication. Consult the Windows jobs for hosted install and removal results. No live kernel stress test or router sign-in was performed on the development machine.
+
+### Dependency check on 22 December 2026
+
+Cargo Audit 0.23.0 scanned 893 locked Rust dependencies against a [RustSec snapshot](https://github.com/RustSec/advisory-db/tree/068bac9). It reported no matching known vulnerability and five maintenance warnings. Two affect the Windows x64 build graph.
+
+| Dependency | Windows x64 path | Follow-up |
+| --- | --- | --- |
+| [paste 1.0.15](https://rustsec.org/advisories/RUSTSEC-2024-0436.html) | Compile-time macro through gpui-component | Check for a maintained replacement in gpui-component updates. |
+| [ttf-parser 0.25.1](https://rustsec.org/advisories/RUSTSEC-2026-0192.html) | GPUI font handling | Track a maintained replacement and recheck font rendering before migration. |
+
+The remaining warnings were for zbus_names, zvariant and zvariant_derive. These did not appear in the x64 application graph from the following command.
+
+~~~powershell
+cargo tree --locked --target x86_64-pc-windows-msvc -p argus -e normal,build
+~~~
+
+The production pnpm audit returned no known vulnerability. These checks cannot assess unknown defects, native installers, vendored modifications or hardware behavior.
