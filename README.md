@@ -2,40 +2,36 @@
 
 # Argus Second Eye
 
-**A Windows task manager with a second look at what connects.** Maintained by [Cahit Karahan](https://github.com/theomgdev) as an independent fork of [Ray-lea/Argus](https://github.com/Ray-lea/Argus).
+A native Windows task manager for tracing resource use and network connections back to the programs responsible. An independent fork of [Argus](https://github.com/Ray-lea/Argus), maintained by [Cahit Karahan](https://github.com/theomgdev).
 
-[![Windows builds](https://github.com/theomgdev/Argus-Second-Eye/actions/workflows/second-eye.yml/badge.svg)](https://github.com/theomgdev/Argus-Second-Eye/actions/workflows/second-eye.yml) · [Review record](REVIEW.md) · [Wiki](https://github.com/theomgdev/Argus-Second-Eye/wiki) · [Discussions](https://github.com/theomgdev/Argus-Second-Eye/discussions) · [Report privately](https://github.com/theomgdev/Argus-Second-Eye/security/advisories/new)
+**[Download for Windows](https://github.com/theomgdev/Argus-Second-Eye/releases/latest)** · [Installation](https://github.com/theomgdev/Argus-Second-Eye/wiki/Installation) · [Wiki](https://github.com/theomgdev/Argus-Second-Eye/wiki) · [Türkçe](https://github.com/theomgdev/Argus-Second-Eye/wiki/Türkçe) · [Discussions](https://github.com/theomgdev/Argus-Second-Eye/discussions)
 
-**[Download Second Eye for Windows](https://github.com/theomgdev/Argus-Second-Eye/releases/latest)** · Choose the x64 or ARM64 installer for in-app updates. Standalone executables are available too. This is an early independent distribution. Updates have two signatures. Windows Authenticode signing is unavailable. Keep Windows security protections enabled.
+![Argus Second Eye showing the process tree, resource graphs and details for Microsoft Edge](docs/images/second-eye-processes.png)
 
-## When a connection slows down
+*The Processes view in Argus Second Eye 0.10.7, using sample data.*
 
-1. Look up the time in History to see which programs were sending and receiving data. Process traffic needs Windows ETW and elevation or the optional service.
-2. Open **Settings → AI access** and allow a trusted local MCP client. Network sharing has a separate switch, off by default.
-3. Ask which program owns a live socket, or which TCP ports listen on all interfaces. Filter by PID or port. A wildcard listener deserves context, not an automatic malware verdict.
+## Get started
 
-| Read-only MCP tool | Evidence |
+Choose **x64** for most Intel and AMD PCs or **ARM64** for Windows on Arm. The installer supports in-app updates with your approval. The portable executable lets you try the app without installing it and tells you when a new version is available. English is the default. You can switch to Turkish or follow the system language in Settings.
+
+| To investigate | Open |
 | --- | --- |
-| `list_connections` | Current TCP peers and UDP bindings, state, PID, sampled process name and wildcard listeners |
-| `get_history_processes` | Aggregate traffic by process over a time interval |
-| `get_history_series` | Wi-Fi or Ethernet throughput over time |
-| `find_history_events` | Busy intervals across CPU, GPU, memory, disks and network |
+| Which program is using the GPU or writing to disk | **Processes** to sort by resource and inspect the process tree |
+| Whether a slowdown affected the whole PC | **Performance** for live graphs or **History** to revisit an earlier interval |
+| Which program owns a connection or listening port | **Connections** to check the process ID, address and port |
+| What runs at sign-in or in the background | **Startup** and **Services** to inspect those entries |
 
-A live table cannot reconstruct a closed connection. Endpoint access never returns packet contents. A client may forward results to its model provider. See [privacy](PRIVACY.md).
+You can inspect live connections as a standard user. Measuring traffic per process requires Windows Event Tracing (ETW) through the optional service or an elevated session. Kernel sensors are optional. See [permissions and removal](https://github.com/theomgdev/Argus-Second-Eye/wiki/Installation#choose-a-permission-level).
 
-## Capture a network timeline
+## What Second Eye changes
 
-Run PowerShell 7.2+ in the checkout. This example records 30 samples to a new local JSON Lines file. Keep the application open and allow AI access for program rates. Sharing IP addresses is optional.
+- **Read-only network queries for local MCP clients.** Enable **Settings → AI access** and then **Share live network endpoints** to ask a client which process is listening on a specific port. Address sharing is off by default. A client may forward results to its model provider. See [query examples](https://github.com/theomgdev/Argus-Second-Eye/wiki/Network-access) and [privacy](PRIVACY.md).
+- **Sensor recovery across upgrades.** If a hardware probe is blocked after an unclean shutdown, installing an update keeps that block in place.
+- **Independent updates.** This fork has its own application identity, service and update keys. Upstream changes are reviewed before merging. Code changes on `main` publish automatically after the Windows checks pass.
 
-```powershell
-./scripts/second-eye-timeline.ps1 -Samples 30 -IntervalSeconds 5 -Internet -ArgusExe ./target/release/argus.exe
-```
+The updater requires both Minisign and ML-DSA-65 signatures. Windows Authenticode signing is unavailable. The [review record](REVIEW.md) lists what was checked and the remaining risks.
 
-Omit `-Internet` to avoid the external ICMP and example.com resolver checks. Omit `-ArgusExe` to test the link independently. Use `-Gateway` to name your own modem when the default gateway is a range extender. Each row includes system-wide TCPv4 retransmission deltas and the top five sampled programs when ETW is available. Treat ICMP misses separately from application failures. Resolver timings include OS cache hits. The probe never signs into a modem.
-
-Open [the offline viewer](docs-en/second-eye.html) in your local checkout, then drop the recording onto it. Click any point to compare all five tracks. **Try demo** works without a recording.
-
-![Simulated slowdown in the offline timeline](docs-en/second-eye-demo.png)
+[![Windows builds](https://github.com/theomgdev/Argus-Second-Eye/actions/workflows/second-eye.yml/badge.svg)](https://github.com/theomgdev/Argus-Second-Eye/actions/workflows/second-eye.yml) · [Release process](RELEASING.md) · [Report a security issue privately](https://github.com/theomgdev/Argus-Second-Eye/security/advisories/new)
 
 ## Build on Windows
 
@@ -50,8 +46,8 @@ node scripts/build.mjs
 
 The portable executable is `target/release/argus.exe`. With NSIS 3.13 installed, run `node scripts/build.mjs --bundle-only` to package it. Keep the application in a directory protected against standard-user writes before enabling privileged features. Use one Task Manager replacement per PC.
 
-## What changes in this fork
+## Credits and license
 
-English is the initial language. System language and Turkish remain selectable. Second Eye has a distinct application identifier, service, privileged folder and update keys. GitHub is the default source. Upstream changes enter through human-reviewed diffs. Passing main builds [publish automatically](RELEASING.md). Pull requests cannot publish.
+Argus Second Eye builds on the work of [Ray-lea and the Argus contributors](https://github.com/Ray-lea/Argus). Their [user guide](docs-en/guide/README.md) covers the original application. For Second Eye permissions and updates, see the [wiki](https://github.com/theomgdev/Argus-Second-Eye/wiki).
 
-The original [user guide](docs-en/guide/README.md) describes the upstream baseline. Fork policies and the network permission above take precedence. Original code and artwork remain credited to their authors. Distributed under [AGPL-3.0-or-later](LICENSE).
+Licensed under [AGPL-3.0-or-later](LICENSE). See [third-party notices](THIRD-PARTY-NOTICES.txt).
